@@ -119,6 +119,7 @@
 
 <!-- MAPA -->
 <section class="mapa-s resto" id="mapa">
+  <div class="lienzo">
   <svg class="terr" viewBox="0 0 1280 800" preserveAspectRatio="none" aria-hidden="true">
     <defs><filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3A1F15" flood-opacity=".3"/></filter></defs>
     <path d="M0 0H1280V70C1120 90 980 60 860 96S690 70 640 90C600 140 560 160 520 220S440 330 380 400 280 520 220 640 160 760 140 800H0z" fill="#9FD0DA"/>
@@ -132,13 +133,15 @@
     <text x="900" y="42" font-family="Cormorant Garamond" font-style="italic" font-size="26" fill="#F3EADB">Mar Mediterráneo</text>
     <text x="640" y="600" font-family="Jost" font-size="12" letter-spacing="6" fill="#7A1A12" opacity=".7">ALTO ATLAS</text>
   </svg>
+  <div id="pines"></div>
+</div>
   <div class="panel reveal">
     <span class="etq">El mapa</span>
     <h2 class="kufi">Siete días, seis ciudades</h2>
     <p>Toca una parada para viajar. Cuando la visites, aparece su sello dorado.</p>
     <p style="margin-top:12px;font-family:var(--acento);font-style:italic;font-size:19px;color:var(--ocre)" id="contador">Sellos: 0 de 6</p>
   </div>
-  <div id="pines"></div>
+  <ol class="pines-lista" id="pinesLista"></ol>
 </section>
 
 <div class="banda resto"></div>
@@ -325,6 +328,7 @@ $('#capitulos').innerHTML = CAPS.map((k,i)=>`
   </div>
 </section>${i<CAPS.length-1?'':'<div class="banda"></div>'}`).join('');
 
+$('#pinesLista').innerHTML = CAPS.map((k,i)=>`<li><a href="#${k.id}" data-cap="${k.id}"><span class="p" style="background:${k.c}"><svg><use href="assets/iconos.svg#${k.ico}"/></svg></span><b>${k.ciudad}</b><svg class="sello"><use href="assets/iconos.svg#khatam"/></svg></a></li>`).join('');
 $('#pines').innerHTML = CAPS.map(k=>{const [x,y]=PINES[k.id];return `<a class="pin" data-cap="${k.id}" href="#${k.id}" style="left:${x/12.8}%;top:${y/8}%"><span class="p" style="background:${k.c}"><svg><use href="assets/iconos.svg#${k.ico}"/></svg><svg class="sello"><use href="assets/iconos.svg#khatam"/></svg></span><b>${k.ciudad}</b></a>`}).join('');
 
 $('#lista').innerHTML = CAPS.map((k,i)=>`<li data-cap="${k.id}"><a href="#${k.id}" data-cierra><span class="n">0${i+1}</span><span class="p" style="background:${k.c}"><svg><use href="assets/iconos.svg#${k.ico}"/></svg></span><span class="t">${k.ciudad} <span dir="rtl" lang="ar">${k.ar}</span></span><span class="e">${I('khatam')}<em>Por visitar</em></span></a></li>`).join('');
