@@ -3,24 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marruecos · Un viaje de papel</title>
-<meta name="description" content="Una princesa de papel cruza Marruecos en siete días y seis ciudades.">
+<title>Marruecos</title>
 <meta name="theme-color" content="#F3EADB">
 <!-- vista previa al compartir el enlace -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Marruecos · Un viaje de papel">
-<meta property="og:title" content="Marruecos · Un viaje de papel">
-<meta property="og:description" content="Siete días, seis ciudades y una princesa de papel.">
+<meta property="og:site_name" content="Marruecos">
+<meta property="og:title" content="Marruecos">
 <meta property="og:url" content="https://pablosalazarrojo-stack.github.io/GviajaMarruecos/">
-<meta property="og:image" content="https://pablosalazarrojo-stack.github.io/GviajaMarruecos/assets/compartir/marruecos-preview.png">
+<meta property="og:image" content="https://pablosalazarrojo-stack.github.io/GviajaMarruecos/assets/compartir/marruecos.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="La princesa de papel junto a la palabra Marruecos">
+<meta property="og:image:alt" content="Marruecos">
 <meta property="og:locale" content="es_MX">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Marruecos · Un viaje de papel">
-<meta name="twitter:description" content="Siete días, seis ciudades y una princesa de papel.">
-<meta name="twitter:image" content="https://pablosalazarrojo-stack.github.io/GviajaMarruecos/assets/compartir/marruecos-preview.png">
+<meta name="twitter:title" content="Marruecos">
+<meta name="twitter:image" content="https://pablosalazarrojo-stack.github.io/GviajaMarruecos/assets/compartir/marruecos.png">
 <!-- iconos de app -->
 <link rel="icon" href="assets/app/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/app/favicon-32.png">
@@ -64,7 +61,7 @@
 <main class="portada" id="portada">
   <div class="escena">
     <div class="arco-wrap">
-      <div class="arco"><img src="assets/princesa.jpg" alt="La princesa de papel, con caftán turquesa, velo blanco y flores de papel"></div>
+      <div class="arco"><img src="assets/princesa.jpg" alt="Marruecos"></div>
       <span class="estrella" style="width:20px;height:20px;left:-64px;top:24%"><svg><use href="assets/iconos.svg#khatam"/></svg></span>
       <span class="estrella" style="width:13px;height:13px;right:-56px;top:38%"><svg><use href="assets/iconos.svg#khatam"/></svg></span>
       <span class="estrella" style="width:9px;height:9px;right:-80px;top:20%;opacity:.7"><svg><use href="assets/iconos.svg#khatam"/></svg></span>
@@ -125,16 +122,12 @@
   <div class="wrap">
     <div class="reveal">
       <span class="etq">Prólogo</span>
-      <h2 class="kufi">Había una vez una princesa de papel</h2>
-      <p>Vivía doblada dentro de un libro, hasta que una mañana el viento abrió la página justo en un mapa de Marruecos.</p>
-      <p>Guardó en su maleta un pasaporte en blanco, unas monedas de papel y una sola pregunta: ¿qué historia guarda cada ciudad?</p>
-      <p>Tenía siete días para averiguarlo.</p>
-      <p class="firma">Ven con ella. Cada ciudad que visites le pone un sello a su pasaporte.</p>
+      <div class="borrador titular" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="cta-row" style="justify-content:flex-start;margin-top:30px"><a class="btn btn-arco" href="#cap-1">Ir a Chefchaouen <svg class="ico"><use href="assets/iconos.svg#u-flecha"/></svg></a></div>
     </div>
     <div class="maleta-set reveal">
       <img class="flota" src="assets/artefactos/mapa.svg" alt="" style="width:52%;left:44%;top:0;--r:6deg;animation-delay:-2s">
-      <img class="flota" src="assets/artefactos/maleta.svg" alt="La maleta de la princesa" style="width:66%;left:0;top:22%;--r:-3deg">
+      <img class="flota" src="assets/artefactos/maleta.svg" alt="" style="width:66%;left:0;top:22%;--r:-3deg">
       <img class="flota" src="assets/artefactos/pasaporte.svg" alt="" style="width:40%;left:58%;top:46%;--r:8deg;animation-delay:-4s">
       <img class="flota" src="assets/artefactos/dinero.svg" alt="" style="width:34%;left:8%;top:68%;--r:-8deg;animation-delay:-1s">
     </div>
@@ -161,8 +154,7 @@
 </div>
   <div class="panel reveal">
     <span class="etq">El mapa</span>
-    <h2 class="kufi">Siete días, seis ciudades</h2>
-    <p>Toca una parada para viajar. Cuando la visites, aparece su sello dorado.</p>
+    <div class="borrador" aria-hidden="true"><i></i><i></i><i></i></div>
     <p style="margin-top:12px;font-family:var(--acento);font-style:italic;font-size:19px;color:var(--ocre)" id="contador">Sellos: 0 de 6</p>
   </div>
   <ol class="pines-lista" id="pinesLista"></ol>
@@ -177,13 +169,11 @@
 <section class="personajes resto" id="personajes">
   <div class="wrap">
     <span class="etq">Personajes</span>
-    <h2 class="kufi">Quién viaja</h2>
     <div class="cast">
-      <figure class="reveal"><div class="fig"><div class="arco-mini"><img src="assets/princesa.jpg" alt="La princesa"></div></div><figcaption><b>La princesa</b><span>Curiosa, valiente y hecha de papel. Su nombre todavía es un secreto.</span></figcaption></figure>
-      <figure class="reveal"><div class="fig papelizado"><img src="assets/princesa-guerrera-pie.webp" alt="La princesa guerrera"></div><figcaption><b>La guerrera</b><span>Cuando el camino se pone difícil, saca su escudo de estrella.</span></figcaption></figure>
-      <figure class="reveal"><div class="fig papelizado"><img src="assets/princesa-guerrera-corre.webp" alt="La princesa corriendo" style="max-width:100%;height:auto"></div><figcaption><b>En el Atlas</b><span>Corre montaña arriba tras su maleta.</span></figcaption></figure>
+      <figure class="reveal"><div class="fig"><div class="arco-mini"><img src="assets/princesa.jpg" alt=""></div></div><figcaption><div class="borrador corto" aria-hidden="true"><i></i><i></i></div></figcaption></figure>
+      <figure class="reveal"><div class="fig papelizado"><img src="assets/princesa-guerrera-pie.webp" alt=""></div><figcaption><div class="borrador corto" aria-hidden="true"><i></i><i></i></div></figcaption></figure>
+      <figure class="reveal"><div class="fig papelizado"><img src="assets/princesa-guerrera-corre.webp" alt="" style="max-width:100%;height:auto"></div><figcaption><div class="borrador corto" aria-hidden="true"><i></i><i></i></div></figcaption></figure>
     </div>
-    <p style="text-align:center;margin-top:50px;font-family:var(--acento);font-style:italic;font-size:21px;color:var(--estuco)">Pronto: el gato azul de Chefchaouen, el maestro del zellige y la dueña del riad.</p>
   </div>
 </section>
 
@@ -192,8 +182,7 @@
   <div class="wrap">
     <div class="reveal">
       <span class="etq">Epílogo</span>
-      <h2 class="kufi">Una postal para ti</h2>
-      <p>Al final del viaje, la princesa escribe una postal. Dile tu nombre y te la manda.</p>
+      <div class="borrador titular" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="campo"><input id="nombre" placeholder="Escribe tu nombre" maxlength="28" autocomplete="off"></div>
       <div class="cta-row" style="justify-content:flex-start;margin-top:30px"><a class="btn btn-link" href="#portada">Volver al principio</a></div>
     </div>
@@ -201,8 +190,7 @@
       <div class="img" id="postalImg"></div>
       <div class="der">
         <div class="sello-p"><svg><use href="assets/iconos.svg#khatam"/></svg>5 DH</div>
-        <div class="msg">Hola, <b id="postalNombre">viajero de papel</b>:<br>Marruecos me enseñó que el papel también puede viajar lejos. Te guardé un poco de cada ciudad: azul, menta, arena, barro, agua y viento.</div>
-        <div class="de">Con cariño, la princesa de papel</div>
+        <div class="msg"><b id="postalNombre"></b><div class="borrador" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
       </div>
     </div>
   </div>
@@ -221,7 +209,6 @@
     <ol class="lista" id="lista"></ol>
     <aside class="equipaje">
       <span class="etq">Mi equipaje</span>
-      <h4>Lo que llevas</h4>
       <div class="obj" id="equipaje"></div>
     </aside>
   </div>
@@ -288,42 +275,18 @@ const ESCENAS = {
 
 /* ---------- el guion: seis capítulos ---------- */
 const CAPS = [
-  {id:'cap-1', n:'Uno', dia:1, ciudad:'Chefchaouen', ar:'شفشاون', sub:'La ciudad azul', c:'var(--c-chaouen)', ico:'i-arco', escena:'chaouen',
-   txt:['Las calles subían y bajaban pintadas de todos los azules del cielo. La princesa perdió su primer mapa en una escalera.',
-        'Un gato azul, que parecía recortado del mismo papel que ella, la llevó de vuelta por un camino de macetas rojas y puertas redondas.'],
-   cita:'Aquí el cielo se baja a caminar por las calles.',
-   dato:'Chefchaouen está en las montañas del Rif. Sus casas se pintan de azul y blanco, y se repintan con frecuencia.',
-   datoIco:'i-arco', premio:{img:'pasaporte', t:'Primer sello', d:'Tu pasaporte ya tiene la estrella azul.'}},
-  {id:'cap-2', n:'Dos', dia:2, ciudad:'Fez', ar:'فاس', sub:'La medina de los artesanos', c:'var(--c-fez)', ico:'i-farol', foto:'assets/arq/pasillo-zellige.webp',
-   txt:['La medina de Fez es un laberinto de miles de callejones. La princesa siguió el olor a cuero y a menta hasta un taller escondido.',
-        'Ahí, un maestro cortaba zellige pieza por pieza, con la misma paciencia con la que alguien, alguna vez, la cortó a ella.'],
-   cita:'Cada pieza pequeña sabe que es parte de algo enorme.',
-   dato:'La medina de Fez el-Bali es Patrimonio de la Humanidad y una de las zonas urbanas sin coches más grandes del mundo.',
-   datoIco:'i-farol', premio:{img:'boleto', t:'Boleto de tren', d:'Rumbo al desierto.'}},
-  {id:'cap-3', n:'Tres', dia:3, ciudad:'Sahara', ar:'الصحراء', sub:'Las dunas de Merzouga', c:'var(--c-sahara)', ico:'i-duna', escena:'sahara',
-   txt:['Subió a un camello que caminaba despacio, como si fuera contando la arena.',
-        'Esa noche, frente a la tienda, vio más estrellas de las que sabía contar. Y las estrellas, por primera vez, le contestaron.'],
-   cita:'En el desierto el silencio también habla.',
-   dato:'Las dunas de Erg Chebbi, junto a Merzouga, llegan a unos 150 metros de altura.',
-   datoIco:'i-duna', premio:{img:'farol', t:'El farol', d:'Para leer el diario de noche.'}},
-  {id:'cap-4', n:'Cuatro', dia:5, ciudad:'Atlas', ar:'الأطلس', sub:'Kasbahs de barro', c:'var(--c-atlas)', ico:'i-montanas', escena:'atlas', heroina:true,
-   txt:['El viento del Atlas quiso llevarse su maleta. La princesa se puso las botas de cuero y tomó su escudo con la estrella de ocho puntas.',
-        'Corrió montaña arriba hasta alcanzarla, junto a una kasbah del mismo color que la tierra.'],
-   cita:'La valentía también se dobla, pero no se rompe.',
-   dato:'Aït Ben Haddou, un ksar de barro al pie del Alto Atlas, es Patrimonio de la Humanidad desde 1987.',
-   datoIco:'i-montanas', premio:{img:'mapa', t:'El mapa completo', d:'Ya ves el camino a Marrakech.'}},
-  {id:'cap-5', n:'Cinco', dia:6, ciudad:'Marrakech', ar:'مراكش', sub:'La ciudad roja', c:'var(--c-marrakech)', ico:'i-minarete', foto:'assets/arq/patio-riad.webp',
-   txt:['La princesa empujó una puerta pequeña en un muro enorme. Del otro lado, el ruido del mercado desapareció y solo quedó el agua.',
-        'La dueña del riad le sirvió té de menta y le dio una llave pequeña, con una etiqueta que decía siete.'],
-   cita:'Las casas más bonitas se miran desde adentro.',
-   dato:'En los riads la casa mira hacia adentro: todo gira alrededor de un patio con fuente y plantas.',
-   datoIco:'i-tetera', premio:{img:'llave', t:'La llave del riad', d:'Abre el último destino.'}},
-  {id:'cap-6', n:'Seis', dia:7, ciudad:'Essaouira', ar:'الصويرة', sub:'El puerto del viento', c:'var(--c-essaouira)', ico:'i-brujula', escena:'essaouira',
-   txt:['Al final del viaje llegó al mar. Los barcos azules se mecían en el puerto y las gaviotas discutían con el viento.',
-        'La princesa escribió una postal, la dobló con cuidado y la dejó volar.'],
-   cita:'Todo viaje termina donde empieza otra historia.',
-   dato:'Essaouira, en la costa atlántica, es famosa por sus vientos. Su medina es Patrimonio de la Humanidad.',
-   datoIco:'i-brujula', premio:{img:'postal', t:'La postal', d:'Al final te espera una con tu nombre.'}}
+  {id:'cap-1', n:'Uno', dia:1, ciudad:'Chefchaouen', ar:'شفشاون', c:'var(--c-chaouen)', ico:'i-arco', escena:'chaouen',
+   premio:{img:'pasaporte'}},
+  {id:'cap-2', n:'Dos', dia:2, ciudad:'Fez', ar:'فاس', c:'var(--c-fez)', ico:'i-farol', foto:'assets/arq/pasillo-zellige.webp',
+   premio:{img:'boleto'}},
+  {id:'cap-3', n:'Tres', dia:3, ciudad:'Sahara', ar:'الصحراء', c:'var(--c-sahara)', ico:'i-duna', escena:'sahara',
+   premio:{img:'farol'}},
+  {id:'cap-4', n:'Cuatro', dia:5, ciudad:'Atlas', ar:'الأطلس', c:'var(--c-atlas)', ico:'i-montanas', escena:'atlas', heroina:true,
+   premio:{img:'mapa'}},
+  {id:'cap-5', n:'Cinco', dia:6, ciudad:'Marrakech', ar:'مراكش', c:'var(--c-marrakech)', ico:'i-minarete', foto:'assets/arq/patio-riad.webp',
+   premio:{img:'llave'}},
+  {id:'cap-6', n:'Seis', dia:7, ciudad:'Essaouira', ar:'الصويرة', c:'var(--c-essaouira)', ico:'i-brujula', escena:'essaouira',
+   premio:{img:'postal'}}
 ];
 const PINES = {'cap-1':[760,150],'cap-2':[830,262],'cap-3':[1060,520],'cap-4':[760,540],'cap-5':[470,500],'cap-6':[360,520]};
 
@@ -334,19 +297,14 @@ $('#capitulos').innerHTML = CAPS.map((k,i)=>`
   <div class="wrap">
     <div class="marco reveal">
       <div class="ventana">${k.foto?`<img class="foto" src="${k.foto}" alt="${k.ciudad}"><span class="ref">Foto de referencia</span>`:ESCENAS[k.escena]}</div>
-      ${k.heroina?`<div class="heroina papelizado" style="width:70%;left:-6%;bottom:-4%"><img src="assets/princesa-guerrera-corre.webp" alt="La princesa guerrera corriendo"></div>`:''}
+      ${k.heroina?`<div class="heroina papelizado" style="width:70%;left:-6%;bottom:-4%"><img src="assets/princesa-guerrera-corre.webp" alt=""></div>`:''}
       <div class="cal" dir="rtl" lang="ar">${k.ar}</div>
     </div>
     <div class="texto-cap reveal">
       <small class="num">Capítulo ${k.n.toLowerCase()} · Día ${String(k.dia).padStart(2,'0')}</small>
       <h2 class="kufi"${k.ciudad.length>8?' style="font-size:clamp(38px,4.4vw,66px)"':''}>${k.ciudad}</h2>
-      <div class="tri"><span>${k.sub}</span><i></i><span dir="rtl" lang="ar">${k.ar}</span></div>
-      ${k.txt.map(t=>`<p>${t}</p>`).join('')}
-      <div class="cita">«${k.cita}»</div>
-      <div class="extras">
-        <div class="dato">${I(k.datoIco)}<div><b>Lugar real</b>${k.dato}</div></div>
-        <div class="premio" data-premio="${k.id}"><img src="assets/artefactos/${k.premio.img}.svg" alt=""><div><b>${k.premio.t}</b>${k.premio.d}</div></div>
-      </div>
+      <div class="tri"><span dir="rtl" lang="ar">${k.ar}</span></div>
+      <div class="borrador" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="cap-nav">${i<CAPS.length-1?`<a class="btn btn-arco" href="#${CAPS[i+1].id}">Ir a ${CAPS[i+1].ciudad} ${I('u-flecha')}</a>`:`<a class="btn btn-arco" href="#epilogo">Leer la postal ${I('u-flecha')}</a>`}<a class="btn btn-link" href="#mapa">Ver el mapa</a></div>
     </div>
   </div>
@@ -357,7 +315,7 @@ $('#pines').innerHTML = CAPS.map(k=>{const [x,y]=PINES[k.id];return `<a class="p
 
 $('#lista').innerHTML = CAPS.map((k,i)=>`<li data-cap="${k.id}"><a href="#${k.id}" data-cierra><span class="n">0${i+1}</span><span class="p" style="background:${k.c}"><svg><use href="assets/iconos.svg#${k.ico}"/></svg></span><span class="t">${k.ciudad} <span dir="rtl" lang="ar">${k.ar}</span></span><span class="e">${I('khatam')}<em>Por visitar</em></span></a></li>`).join('');
 
-$('#equipaje').innerHTML = CAPS.map(k=>`<figure data-cap="${k.id}"><img src="assets/artefactos/${k.premio.img}.svg" alt="">${k.premio.t}</figure>`).join('');
+$('#equipaje').innerHTML = CAPS.map(k=>`<figure data-cap="${k.id}"><img src="assets/artefactos/${k.premio.img}.svg" alt=""></figure>`).join('');
 
 $('#paradas').innerHTML = CAPS.map(k=>`<li data-cap="${k.id}" class="pend"><a class="parada" href="#${k.id}" style="--c:${k.c}" title="${k.ciudad}">${I(k.ico)}</a></li>`).join('');
 
@@ -370,7 +328,6 @@ function pintar(){
     const v = visitados.has(k.id);
     $$(`[data-cap="${k.id}"]`).forEach(el=>{el.classList.toggle('visitado',v); if(el.tagName==='FIGURE') el.classList.toggle('no',!v)});
     $(`#lista [data-cap="${k.id}"] em`).textContent = v?'Sellado':'Por visitar';
-    $(`[data-premio="${k.id}"]`).classList.toggle('ganado',v);
     const li = $(`#paradas [data-cap="${k.id}"]`); li.classList.toggle('pend',!v);
   });
   $('#contador').textContent = `Sellos: ${visitados.size} de 6`;
@@ -389,7 +346,7 @@ const io = new IntersectionObserver(es=>es.forEach(e=>{
   if(k){
     $('#dia').textContent = 'Día '+String(k.dia).padStart(2,'0');
     $('#diaMenu').textContent = `Día ${String(k.dia).padStart(2,'0')} de 07`;
-    if(!visitados.has(id)){visitados.add(id);localStorage.setItem('mx-visitados',JSON.stringify([...visitados]));pintar();aviso(`Sello de ${k.ciudad} en tu pasaporte · ${k.premio.t}`)}
+    if(!visitados.has(id)){visitados.add(id);localStorage.setItem('mx-visitados',JSON.stringify([...visitados]));pintar();aviso(`Sello de ${k.ciudad}`)}
   }
 }),{threshold:.45});
 CAPS.forEach(k=>io.observe(document.getElementById(k.id)));
@@ -428,7 +385,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){cerrar();cerrarAbordar()}});
 $$('.idioma span').forEach(s=>s.addEventListener('click',()=>{if(s.dataset.l!=='es') aviso('Árabe y amazigh: muy pronto')}));
 
 /* postal */
-$('#nombre').addEventListener('input',e=>{const v=e.target.value.trim();$('#postalNombre').textContent = v||'viajero de papel'});
+$('#nombre').addEventListener('input',e=>{const v=e.target.value.trim();$('#postalNombre').textContent = v});
 
 /* reiniciar */
 $('#reiniciar').addEventListener('click',e=>{e.preventDefault();visitados.clear();localStorage.removeItem('mx-visitados');localStorage.removeItem('mx-acceso-z');pintar();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{document.body.classList.add('bloqueado');$('#pase').classList.remove('rompe')},900);aviso('Pasaporte en blanco: el viaje empieza otra vez')});

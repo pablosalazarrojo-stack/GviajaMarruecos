@@ -337,3 +337,17 @@ body:not(.bloqueado) .sello-abordo{opacity:.82}
 @media (max-width:760px) and (max-height:700px){
   .arco-wrap{min-width:210px}
 }
+
+/* ================= BORRADOR: espacio para el texto que viene ================= */
+.borrador{display:grid;gap:12px;margin:22px 0 8px;max-width:520px}
+.borrador i{display:block;height:11px;border-radius:6px;background:currentColor;opacity:.11}
+.borrador i:nth-child(3n){width:78%}
+.borrador i:nth-child(4n){width:90%}
+.borrador i:last-child{width:56%}
+.borrador.titular i:nth-child(-n+2){height:34px;border-radius:8px;opacity:.14;margin-bottom:6px}
+.borrador.titular i:nth-child(2){width:70%;margin-bottom:16px}
+.borrador.corto{max-width:220px;margin:14px auto 0;gap:9px}
+.borrador.corto i:first-child{height:16px;width:60%;margin:0 auto}
+.borrador.corto i:last-child{width:100%}
+.postal .msg .borrador{margin:12px 0 0;gap:10px}
+.mapa-s .panel .borrador{margin:16px 0 4px}
