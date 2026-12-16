@@ -30,7 +30,6 @@
   <a class="marca" href="#portada"><svg><use href="assets/iconos.svg#mark"/></svg>Marruecos</a>
   <div class="hdr-der">
     <div class="idioma" aria-label="Idioma"><span class="on" data-l="es">ES</span><span class="ar" data-l="ar">ع</span><span class="tf" data-l="zgh">ⵣ</span></div>
-    <button class="icon-btn solo-desk" id="btnAudio" aria-label="Escuchar la narración"><svg class="ico"><use href="assets/iconos.svg#u-audio"/></svg></button>
     <a class="icon-btn" href="#mapa" aria-label="Ver el mapa"><svg class="ico"><use href="assets/iconos.svg#u-mapa"/></svg></a>
     <button class="menu-btn" id="btnMenu" aria-label="Abrir el menú"><svg class="ico"><use href="assets/iconos.svg#u-menu"/></svg><span>Menú</span></button>
   </div>
@@ -402,21 +401,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){cerrar();cerrarAbordar()}});
 
 /* idioma */
 $$('.idioma span').forEach(s=>s.addEventListener('click',()=>{if(s.dataset.l!=='es') aviso('Árabe y amazigh: muy pronto')}));
-
-/* narración en voz alta */
-let hablando=false;
-$('#btnAudio').addEventListener('click',()=>{
-  const b=$('#btnAudio');
-  if(!('speechSynthesis' in window)){aviso('Tu navegador no puede leer en voz alta');return}
-  if(hablando){speechSynthesis.cancel();hablando=false;b.classList.remove('on');return}
-  const sec = document.getElementById(actual||'prologo');
-  const partes = [...sec.querySelectorAll('h2, p, .cita')].map(n=>n.textContent.trim()).filter(Boolean).join('. ');
-  const u = new SpeechSynthesisUtterance(partes); u.lang='es-MX'; u.rate=.95;
-  const voz = speechSynthesis.getVoices().find(v=>v.lang.startsWith('es-MX'))||speechSynthesis.getVoices().find(v=>v.lang.startsWith('es'));
-  if(voz) u.voice=voz;
-  u.onend=()=>{hablando=false;b.classList.remove('on')};
-  speechSynthesis.speak(u); hablando=true; b.classList.add('on');
-});
 
 /* postal */
 $('#nombre').addEventListener('input',e=>{const v=e.target.value.trim();$('#postalNombre').textContent = v||'viajero de papel'});
