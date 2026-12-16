@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marruecos · Un viaje de papel</title>
+<meta name="description" content="Una princesa de papel cruza Marruecos en siete días y seis ciudades.">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="sitio.css">
+</head>
+<body class="grano bloqueado">
+
+<!-- filtro de papel para las escenas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="pp" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.16  0 0 0 0 0.08  0 0 0 0.28 -0.02" result="g"/>
+      <feComposite in="g" in2="d" operator="in" result="gi"/>
+      <feMerge result="t"><feMergeNode in="d"/><feMergeNode in="gi"/></feMerge>
+      <feDropShadow in="t" dx="0" dy="3" stdDeviation="2.4" flood-color="#3A1F15" flood-opacity=".4"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- ENCABEZADO -->
+<header class="hdr fijo" id="hdr">
+  <a class="marca" href="#portada"><svg><use href="assets/iconos.svg#mark"/></svg>Marruecos</a>
+  <div class="hdr-der">
+    <div class="idioma" aria-label="Idioma"><span class="on" data-l="es">ES</span><span class="ar" data-l="ar">ع</span><span class="tf" data-l="zgh">ⵣ</span></div>
+    <button class="icon-btn solo-desk" id="btnAudio" aria-label="Escuchar la narración"><svg class="ico"><use href="assets/iconos.svg#u-audio"/></svg></button>
+    <a class="icon-btn" href="#mapa" aria-label="Ver el mapa"><svg class="ico"><use href="assets/iconos.svg#u-mapa"/></svg></a>
+    <button class="menu-btn" id="btnMenu" aria-label="Abrir el menú"><svg class="ico"><use href="assets/iconos.svg#u-menu"/></svg><span>Menú</span></button>
+  </div>
+</header>
+
+<!-- PORTADA -->
+<main class="portada" id="portada">
+  <div class="escena">
+    <div class="arco-wrap">
+      <div class="arco"><img src="assets/princesa.jpg" alt="La princesa de papel, con caftán turquesa, velo blanco y flores de papel"></div>
+      <span class="estrella" style="width:20px;height:20px;left:-64px;top:24%"><svg><use href="assets/iconos.svg#khatam"/></svg></span>
+      <span class="estrella" style="width:13px;height:13px;right:-56px;top:38%"><svg><use href="assets/iconos.svg#khatam"/></svg></span>
+      <span class="estrella" style="width:9px;height:9px;right:-80px;top:20%;opacity:.7"><svg><use href="assets/iconos.svg#khatam"/></svg></span>
+    </div>
+  </div>
+  <section class="titulo">
+    <h1>Marruecos</h1>
+    <div class="sub"><span>Un viaje de papel</span><i></i><span dir="rtl" lang="ar">رحلة من ورق</span><i></i><span class="tf" lang="zgh">ⵍⵎⵖⵔⵉⴱ</span></div>
+    <button class="pase" id="pase" aria-label="Tu pase de abordar. Tócalo para abordar">
+      <span class="pase-cuerpo">
+        <span class="pase-banda"></span>
+        <span class="pase-head"><svg class="pase-mark"><use href="assets/iconos.svg#mark"/></svg><span class="pase-tit">Pase de abordar</span><span class="pase-ar" dir="rtl" lang="ar">بطاقة الصعود</span></span>
+        <span class="pase-ruta">
+          <span class="pase-lugar"><small>De</small><b>Tu casa</b><em>Ciudad de papel</em></span>
+          <span class="pase-vuelo"><svg><use href="assets/iconos.svg#khatam"/></svg><i></i></span>
+          <span class="pase-lugar"><small>A</small><b>Marruecos</b><em dir="rtl" lang="ar">المغرب</em></span>
+        </span>
+        <span class="pase-datos">
+          <span><small>Pasajera</small>La que viaja</span>
+          <span><small>Vuelo</small>PP 07</span>
+          <span><small>Asiento</small>7A</span>
+          <span><small>Puerta</small>★</span>
+        </span>
+      </span>
+      <span class="pase-talon">
+        <span class="talon-txt">Abordar</span>
+        <span class="codigo"></span>
+        <small>Toca tu pase</small>
+      </span>
+      <span class="sello-abordo" aria-hidden="true">A bordo</span>
+    </button>
+  </section>
+</main>
+
+<!-- PANTALLA: SOY YO LA QUE VIAJA -->
+<div class="abordar" id="abordar" role="dialog" aria-modal="true" aria-labelledby="abTit" hidden>
+  <button class="cerrar ab-cerrar" id="abCerrar" aria-label="Volver a la portada">×</button>
+  <form class="ab-carta" id="abForm" autocomplete="off">
+    <div class="ab-arco"><img src="assets/princesa.jpg" alt=""></div>
+    <span class="etq">Control de abordaje</span>
+    <h2 class="kufi" id="abTit">Soy yo la que viaja</h2>
+    <span class="ab-ar" dir="rtl" lang="ar">أنا المسافرة</span>
+    <label class="ab-label" for="clave">Escribe tu contraseña</label>
+    <div class="campo ab-campo">
+      <input id="clave" type="password" placeholder="Contraseña" autocomplete="off" spellcheck="false">
+      <button type="button" class="ab-ver" id="abVer" aria-label="Mostrar la contraseña"><svg class="ico"><use href="assets/iconos.svg#i-estrella"/></svg></button>
+    </div>
+    <p class="ab-error" id="abError" role="alert"></p>
+    <button class="btn btn-arco ab-btn" type="submit">Abordar <svg class="ico"><use href="assets/iconos.svg#u-flecha"/></svg></button>
+    <span class="ab-sello" aria-hidden="true">Abordado<br><small>Puerta ★ · 7A</small></span>
+  </form>
+</div>
+
+<div class="banda resto"></div>
+
+<!-- PRÓLOGO -->
+<section class="prologo resto" id="prologo" data-leer>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="etq">Prólogo</span>
+      <h2 class="kufi">Había una vez una princesa de papel</h2>
+      <p>Vivía doblada dentro de un libro, hasta que una mañana el viento abrió la página justo en un mapa de Marruecos.</p>
+      <p>Guardó en su maleta un pasaporte en blanco, unas monedas de papel y una sola pregunta: ¿qué historia guarda cada ciudad?</p>
+      <p>Tenía siete días para averiguarlo.</p>
+      <p class="firma">Ven con ella. Cada ciudad que visites le pone un sello a su pasaporte.</p>
+      <div class="cta-row" style="justify-content:flex-start;margin-top:30px"><a class="btn btn-arco" href="#cap-1">Ir a Chefchaouen <svg class="ico"><use href="assets/iconos.svg#u-flecha"/></svg></a></div>
+    </div>
+    <div class="maleta-set reveal">
+      <img class="flota" src="assets/artefactos/mapa.svg" alt="" style="width:52%;left:44%;top:0;--r:6deg;animation-delay:-2s">
+      <img class="flota" src="assets/artefactos/maleta.svg" alt="La maleta de la princesa" style="width:66%;left:0;top:22%;--r:-3deg">
+      <img class="flota" src="assets/artefactos/pasaporte.svg" alt="" style="width:40%;left:58%;top:46%;--r:8deg;animation-delay:-4s">
+      <img class="flota" src="assets/artefactos/dinero.svg" alt="" style="width:34%;left:8%;top:68%;--r:-8deg;animation-delay:-1s">
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="mapa-s resto" id="mapa">
+  <svg class="terr" viewBox="0 0 1280 800" preserveAspectRatio="none" aria-hidden="true">
+    <defs><filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3A1F15" flood-opacity=".3"/></filter></defs>
+    <path d="M0 0H1280V70C1120 90 980 60 860 96S690 70 640 90C600 140 560 160 520 220S440 330 380 400 280 520 220 640 160 760 140 800H0z" fill="#9FD0DA"/>
+    <path d="M0 0H1280V60C1120 80 980 50 860 86S690 60 640 80C600 130 560 150 520 210S440 320 380 390 280 510 220 630 160 750 140 800H0z" fill="#23A2C2" opacity=".55" filter="url(#sh)"/>
+    <g filter="url(#sh)" fill="#B4532A"><path d="M560 520l50-80 46 70z"/><path d="M620 500l60-100 58 96z"/><path d="M700 460l56-92 52 84z"/><path d="M780 420l46-74 44 70z"/></g>
+    <g filter="url(#sh)" fill="#C2603A" opacity=".85"><path d="M600 560l40-60 40 56z"/><path d="M820 400l36-56 34 52z"/></g>
+    <g fill="none" stroke="#D9A441" stroke-width="10" stroke-linecap="round" filter="url(#sh)"><path d="M1000 560c30-24 60-24 90 0s60 24 90 0"/><path d="M1010 600c30-24 60-24 90 0"/><path d="M1080 640c26-20 52-20 78 0"/></g>
+    <path d="M760 150C800 200 820 230 830 260S980 420 1060 520 860 560 760 540 560 470 470 500 400 500 360 520" fill="none" stroke="#7A1A12" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round"/>
+    <g transform="translate(1170 170)" filter="url(#sh)"><circle r="44" fill="#F3EADB"/><circle r="44" fill="none" stroke="#A36E3C" stroke-width="1.5"/><path d="M0-36l9 36-9 36-9-36z" fill="#7A1A12"/><path d="M-36 0l36-9 36 9-36 9z" fill="#A36E3C"/></g>
+    <text x="24" y="750" font-family="Cormorant Garamond" font-style="italic" font-size="26" fill="#F3EADB">Océano Atlántico</text>
+    <text x="900" y="42" font-family="Cormorant Garamond" font-style="italic" font-size="26" fill="#F3EADB">Mar Mediterráneo</text>
+    <text x="640" y="600" font-family="Jost" font-size="12" letter-spacing="6" fill="#7A1A12" opacity=".7">ALTO ATLAS</text>
+  </svg>
+  <div class="panel reveal">
+    <span class="etq">El mapa</span>
+    <h2 class="kufi">Siete días, seis ciudades</h2>
+    <p>Toca una parada para viajar. Cuando la visites, aparece su sello dorado.</p>
+    <p style="margin-top:12px;font-family:var(--acento);font-style:italic;font-size:19px;color:var(--ocre)" id="contador">Sellos: 0 de 6</p>
+  </div>
+  <div id="pines"></div>
+</section>
+
+<div class="banda resto"></div>
+
+<!-- CAPÍTULOS (se llenan desde el guion de abajo) -->
+<div id="capitulos" class="resto"></div>
+
+<!-- PERSONAJES -->
+<section class="personajes resto" id="personajes">
+  <div class="wrap">
+    <span class="etq">Personajes</span>
+    <h2 class="kufi">Quién viaja</h2>
+    <div class="cast">
+      <figure class="reveal"><div class="fig"><div class="arco-mini"><img src="assets/princesa.jpg" alt="La princesa"></div></div><figcaption><b>La princesa</b><span>Curiosa, valiente y hecha de papel. Su nombre todavía es un secreto.</span></figcaption></figure>
+      <figure class="reveal"><div class="fig papelizado"><img src="assets/princesa-guerrera-pie.webp" alt="La princesa guerrera"></div><figcaption><b>La guerrera</b><span>Cuando el camino se pone difícil, saca su escudo de estrella.</span></figcaption></figure>
+      <figure class="reveal"><div class="fig papelizado"><img src="assets/princesa-guerrera-corre.webp" alt="La princesa corriendo" style="max-width:100%;height:auto"></div><figcaption><b>En el Atlas</b><span>Corre montaña arriba tras su maleta.</span></figcaption></figure>
+    </div>
+    <p style="text-align:center;margin-top:50px;font-family:var(--acento);font-style:italic;font-size:21px;color:var(--estuco)">Pronto: el gato azul de Chefchaouen, el maestro del zellige y la dueña del riad.</p>
+  </div>
+</section>
+
+<!-- EPÍLOGO -->
+<section class="epilogo resto" id="epilogo" data-leer>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="etq">Epílogo</span>
+      <h2 class="kufi">Una postal para ti</h2>
+      <p>Al final del viaje, la princesa escribe una postal. Dile tu nombre y te la manda.</p>
+      <div class="campo"><input id="nombre" placeholder="Escribe tu nombre" maxlength="28" autocomplete="off"></div>
+      <div class="cta-row" style="justify-content:flex-start;margin-top:30px"><a class="btn btn-link" href="#portada">Volver al principio</a></div>
+    </div>
+    <div class="postal reveal" aria-live="polite">
+      <div class="img" id="postalImg"></div>
+      <div class="der">
+        <div class="sello-p"><svg><use href="assets/iconos.svg#khatam"/></svg>5 DH</div>
+        <div class="msg">Hola, <b id="postalNombre">viajero de papel</b>:<br>Marruecos me enseñó que el papel también puede viajar lejos. Te guardé un poco de cada ciudad: azul, menta, arena, barro, agua y viento.</div>
+        <div class="de">Con cariño, la princesa de papel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pie resto">
+  <div class="kufi">Marruecos</div>
+  <p>Un viaje de papel · رحلة من ورق · ⵍⵎⵖⵔⵉⴱ</p>
+  <p><a href="#" id="reiniciar" style="border-bottom:1px solid var(--oro)">Empezar el viaje de nuevo</a></p>
+</footer>
+
+<!-- MENÚ -->
+<div class="capa" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <header class="hdr"><a class="marca" href="#portada" data-cierra><svg><use href="assets/iconos.svg#mark"/></svg>Marruecos</a><button class="cerrar" id="btnCerrar" aria-label="Cerrar el menú">×</button></header>
+  <div class="cuerpo">
+    <ol class="lista" id="lista"></ol>
+    <aside class="equipaje">
+      <span class="etq">Mi equipaje</span>
+      <h4>Lo que llevas</h4>
+      <div class="obj" id="equipaje"></div>
+    </aside>
+  </div>
+  <div class="pie-m"><div class="links"><a href="#mapa" data-cierra><svg><use href="assets/iconos.svg#u-mapa"/></svg>Mapa</a><a href="#prologo" data-cierra><svg><use href="assets/iconos.svg#u-diario"/></svg>Prólogo</a><a href="#personajes" data-cierra><svg><use href="assets/iconos.svg#i-jamsa"/></svg>Personajes</a><a href="#epilogo" data-cierra><svg><use href="assets/iconos.svg#i-farol"/></svg>Postal</a></div><span id="diaMenu">Día 00 de 07</span></div>
+</div>
+
+<!-- BARRA DE RUTA -->
+<nav class="ruta fija resto" id="ruta" aria-label="Ruta del viaje">
+  <span class="dia" id="dia">Día 01</span>
+  <ol id="paradas"></ol>
+  <a class="sig" id="sig">Siguiente <svg class="ico"><use href="assets/iconos.svg#u-flecha"/></svg></a>
+</nav>
+
+<div class="aviso" id="aviso"><svg><use href="assets/iconos.svg#khatam"/></svg><span></span></div>
+
+<script>
+const I = id => `<svg class="ico"><use href="assets/iconos.svg#${id}"/></svg>`;
+const L = s => `<g filter="url(#pp)">${s}</g>`;
+const star = (x,y,r,f) => { const s=r*.72; return `<g transform="translate(${x} ${y})" fill="${f}"><rect x="${-s}" y="${-s}" width="${2*s}" height="${2*s}"/><rect x="${-s}" y="${-s}" width="${2*s}" height="${2*s}" transform="rotate(45)"/></g>`; };
+const casa = (x,y,w,h,c,p) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><path d="M${x+w/2-11} ${y+h}v-24a11 11 0 0 1 22 0v24z" fill="${p}"/><rect x="${x+10}" y="${y+14}" width="13" height="17" rx="6.5" fill="#F3EADB" opacity=".9"/><rect x="${x+w-23}" y="${y+14}" width="13" height="17" rx="6.5" fill="#F3EADB" opacity=".9"/>`;
+
+/* ---------- escenas de papel (600 × 800) ---------- */
+const ESCENAS = {
+  chaouen: `<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><rect width="600" height="800" fill="#CFE3F0"/>
+    ${L('<path d="M0 360L110 250 220 320 340 200 470 300 600 230V800H0z" fill="#8FB0C9"/>')}
+    ${L('<path d="M0 440L150 350 300 420 430 340 600 410V800H0z" fill="#6E93B3"/>')}
+    ${L(casa(20,430,120,110,'#9DBCE3','#3E6FB0')+casa(150,400,110,140,'#B9D0EC','#2D5A99')+casa(270,440,130,100,'#9DBCE3','#3E6FB0')+casa(410,410,170,130,'#B9D0EC','#2D5A99'))}
+    ${L(casa(-10,540,170,150,'#5B8CC8','#1F3E7A')+casa(380,520,230,170,'#5B8CC8','#1F3E7A'))}
+    ${L('<path d="M150 800V690h50v-30h50v-30h50v-30h40v-60h60v260z" fill="#F3EADB"/>')}
+    ${L(casa(-20,660,200,140,'#3E6FB0','#1F3E7A')+casa(440,640,180,160,'#3E6FB0','#1F3E7A'))}
+    ${L('<circle cx="262" cy="640" r="13" fill="#C2603A"/><circle cx="356" cy="580" r="13" fill="#C2603A"/><path d="M262 628c-6-14 6-22 0-30M262 628c8-12 16-12 18-22M356 568c-6-14 6-22 0-30M356 568c8-12 16-12 18-22" stroke="#4F5A2C" stroke-width="5" fill="none" stroke-linecap="round"/>')}
+    ${L('<g transform="translate(305 702)"><path d="M-26 20c0-22 10-34 26-34s26 12 26 34z" fill="#2846B8"/><circle cy="-22" r="14" fill="#2846B8"/><path d="M-12-32l4-12 6 9M12-32l-4-12-6 9" fill="#2846B8"/><circle cx="-5" cy="-23" r="2" fill="#EDB92E"/><circle cx="5" cy="-23" r="2" fill="#EDB92E"/><path d="M24 14c14 0 18-12 12-20" stroke="#2846B8" stroke-width="5" fill="none" stroke-linecap="round"/></g>')}
+  </svg>`,
+  sahara: `<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><rect width="600" height="800" fill="#1F2550"/>
+    <rect width="600" height="520" fill="url(#cieloS)"/><defs><linearGradient id="cieloS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a3d"/><stop offset="1" stop-color="#3b3266"/></linearGradient></defs>
+    ${[[80,120,7],[160,220,5],[250,90,9],[330,180,5],[520,90,6],[560,250,5],[110,330,6],[220,300,4],[400,300,5],[480,380,4],[40,250,4],[300,250,3]].map(([x,y,r])=>star(x,y,r,'#E6C875')).join('')}
+    ${L('<circle cx="450" cy="170" r="52" fill="#F3EADB"/><circle cx="472" cy="156" r="46" fill="#232a58"/>')}
+    ${L('<path d="M0 520C150 430 300 470 420 500S560 450 600 470V800H0z" fill="#B4703A"/>')}
+    ${L('<path d="M0 600C120 540 260 560 360 610S520 560 600 580V800H0z" fill="#D9A441"/>')}
+    ${L('<path d="M250 610L315 535 380 610z" fill="#7A1A12"/><path d="M305 610l10-34 10 34z" fill="#3A1F15"/><path d="M315 535v-16" stroke="#3A1F15" stroke-width="3"/>')}
+    <circle cx="398" cy="598" r="34" fill="#EDB92E" opacity=".3"/>
+    ${L('<rect x="390" y="584" width="16" height="22" rx="3" fill="#EDB92E"/><path d="M388 584h20l-4-6h-12z" fill="#C9A14A"/>')}
+    ${L('<path d="M0 690C160 640 320 660 600 700V800H0z" fill="#EDB92E"/>')}
+  </svg>`,
+  atlas: `<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><rect width="600" height="800" fill="#F1DCC0"/>
+    ${L('<circle cx="120" cy="160" r="46" fill="#EDB92E"/>')}
+    ${L('<path d="M0 380L120 240 230 330 360 180 480 300 600 220V800H0z" fill="#C98A5E"/>')}
+    ${L('<path d="M330 214L360 180 392 216 374 208 360 220 346 208z M95 270L120 240 146 272 130 266 120 276 108 266z M575 236L600 220V250L590 244z" fill="#F7F1E6"/>')}
+    ${L('<path d="M0 480L140 360 280 450 420 340 600 440V800H0z" fill="#B4532A"/>')}
+    ${L('<rect x="300" y="420" width="70" height="200" fill="#A36E3C"/><rect x="370" y="460" width="150" height="160" fill="#B88250"/><rect x="520" y="430" width="70" height="190" fill="#A36E3C"/><path d="M300 420h14v-12h14v12h14v-12h14v12h14v-12h0M520 430h14v-12h14v12h14v-12h14v12" fill="#A36E3C"/><g fill="#5A3320"><rect x="322" y="470" width="8" height="24"/><rect x="342" y="470" width="8" height="24"/><rect x="332" y="530" width="8" height="24"/><rect x="400" y="500" width="10" height="20"/><rect x="440" y="500" width="10" height="20"/><rect x="480" y="500" width="10" height="20"/><rect x="545" y="480" width="8" height="22"/><path d="M435 620v-36a10 10 0 0 1 20 0v36z"/></g><path d="M312 450l12 10 12-10 12 10 12-10" stroke="#F3EADB" stroke-width="2" fill="none"/>')}
+    ${L('<path d="M0 620C200 590 400 640 600 600V800H0z" fill="#8E4A2A"/>')}
+    ${L('<path d="M520 640c4-40 4-80 0-110" stroke="#5A3A22" stroke-width="8" fill="none"/><path d="M520 530c-20-24-50-24-74-10M520 530c20-24 50-24 74-10M520 530c-10-28-30-46-56-48M520 530c10-28 30-46 56-48M520 530c-26 2-46 18-52 40M520 530c26 2 46 18 52 40" stroke="#4F5A2C" stroke-width="9" fill="none" stroke-linecap="round"/>')}
+  </svg>`,
+  essaouira: `<svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice"><rect width="600" height="800" fill="#DDEFF2"/>
+    ${L('<circle cx="470" cy="150" r="40" fill="#F7E7B0"/>')}
+    <g stroke="#3A1F15" stroke-width="3" fill="none" stroke-linecap="round"><path d="M90 160q14-14 28 0q14-14 28 0"/><path d="M200 110q10-10 20 0q10-10 20 0"/><path d="M330 200q12-12 24 0q12-12 24 0"/></g>
+    ${L('<path d="M0 300h40v-20h30v20h40v-20h30v20h40v-20h30v20h40v-20h30v20h40V460H0z" fill="#F7F1E6"/><rect x="470" y="240" width="90" height="220" fill="#EFE6D6"/><path d="M470 240h18v-14h18v14h18v-14h18v14h18v-14" fill="#EFE6D6"/><g fill="#2846B8"><path d="M60 460v-50a20 20 0 0 1 40 0v50z"/><path d="M250 460v-40a16 16 0 0 1 32 0v40z"/><rect x="500" y="290" width="12" height="26" rx="6"/><rect x="530" y="290" width="12" height="26" rx="6"/></g>')}
+    ${L('<path d="M0 470C150 450 300 490 450 465S600 470 600 470V800H0z" fill="#1FA3B8"/>')}
+    ${L('<path d="M110 525h150l-22 36H132z" fill="#2846B8"/><rect x="118" y="527" width="134" height="7" fill="#EDB92E"/><path d="M185 525v-60l40 52z" fill="#F7F1E6"/><path d="M330 545h130l-18 30H348z" fill="#2846B8"/><rect x="338" y="547" width="114" height="6" fill="#C2603A"/>')}
+    ${L('<path d="M0 590C150 560 300 610 450 575S600 595 600 590V800H0z" fill="#1C7F99"/>')}
+    ${L('<path d="M0 690C160 655 320 710 600 675V800H0z" fill="#9FD0DA"/><path d="M40 700c20-10 40 10 60 0M220 715c20-10 40 10 60 0M420 690c20-10 40 10 60 0" stroke="#F7F1E6" stroke-width="4" fill="none" stroke-linecap="round"/>')}
+  </svg>`
+};
+
+/* ---------- el guion: seis capítulos ---------- */
+const CAPS = [
+  {id:'cap-1', n:'Uno', dia:1, ciudad:'Chefchaouen', ar:'شفشاون', sub:'La ciudad azul', c:'var(--c-chaouen)', ico:'i-arco', escena:'chaouen',
+   txt:['Las calles subían y bajaban pintadas de todos los azules del cielo. La princesa perdió su primer mapa en una escalera.',
+        'Un gato azul, que parecía recortado del mismo papel que ella, la llevó de vuelta por un camino de macetas rojas y puertas redondas.'],
+   cita:'Aquí el cielo se baja a caminar por las calles.',
+   dato:'Chefchaouen está en las montañas del Rif. Sus casas se pintan de azul y blanco, y se repintan con frecuencia.',
+   datoIco:'i-arco', premio:{img:'pasaporte', t:'Primer sello', d:'Tu pasaporte ya tiene la estrella azul.'}},
+  {id:'cap-2', n:'Dos', dia:2, ciudad:'Fez', ar:'فاس', sub:'La medina de los artesanos', c:'var(--c-fez)', ico:'i-farol', foto:'assets/arq/pasillo-zellige.webp',
+   txt:['La medina de Fez es un laberinto de miles de callejones. La princesa siguió el olor a cuero y a menta hasta un taller escondido.',
+        'Ahí, un maestro cortaba zellige pieza por pieza, con la misma paciencia con la que alguien, alguna vez, la cortó a ella.'],
+   cita:'Cada pieza pequeña sabe que es parte de algo enorme.',
+   dato:'La medina de Fez el-Bali es Patrimonio de la Humanidad y una de las zonas urbanas sin coches más grandes del mundo.',
+   datoIco:'i-farol', premio:{img:'boleto', t:'Boleto de tren', d:'Rumbo al desierto.'}},
+  {id:'cap-3', n:'Tres', dia:3, ciudad:'Sahara', ar:'الصحراء', sub:'Las dunas de Merzouga', c:'var(--c-sahara)', ico:'i-duna', escena:'sahara',
+   txt:['Subió a un camello que caminaba despacio, como si fuera contando la arena.',
+        'Esa noche, frente a la tienda, vio más estrellas de las que sabía contar. Y las estrellas, por primera vez, le contestaron.'],
+   cita:'En el desierto el silencio también habla.',
+   dato:'Las dunas de Erg Chebbi, junto a Merzouga, llegan a unos 150 metros de altura.',
+   datoIco:'i-duna', premio:{img:'farol', t:'El farol', d:'Para leer el diario de noche.'}},
+  {id:'cap-4', n:'Cuatro', dia:5, ciudad:'Atlas', ar:'الأطلس', sub:'Kasbahs de barro', c:'var(--c-atlas)', ico:'i-montanas', escena:'atlas', heroina:true,
+   txt:['El viento del Atlas quiso llevarse su maleta. La princesa se puso las botas de cuero y tomó su escudo con la estrella de ocho puntas.',
+        'Corrió montaña arriba hasta alcanzarla, junto a una kasbah del mismo color que la tierra.'],
+   cita:'La valentía también se dobla, pero no se rompe.',
+   dato:'Aït Ben Haddou, un ksar de barro al pie del Alto Atlas, es Patrimonio de la Humanidad desde 1987.',
+   datoIco:'i-montanas', premio:{img:'mapa', t:'El mapa completo', d:'Ya ves el camino a Marrakech.'}},
+  {id:'cap-5', n:'Cinco', dia:6, ciudad:'Marrakech', ar:'مراكش', sub:'La ciudad roja', c:'var(--c-marrakech)', ico:'i-minarete', foto:'assets/arq/patio-riad.webp',
+   txt:['La princesa empujó una puerta pequeña en un muro enorme. Del otro lado, el ruido del mercado desapareció y solo quedó el agua.',
+        'La dueña del riad le sirvió té de menta y le dio una llave pequeña, con una etiqueta que decía siete.'],
+   cita:'Las casas más bonitas se miran desde adentro.',
+   dato:'En los riads la casa mira hacia adentro: todo gira alrededor de un patio con fuente y plantas.',
+   datoIco:'i-tetera', premio:{img:'llave', t:'La llave del riad', d:'Abre el último destino.'}},
+  {id:'cap-6', n:'Seis', dia:7, ciudad:'Essaouira', ar:'الصويرة', sub:'El puerto del viento', c:'var(--c-essaouira)', ico:'i-brujula', escena:'essaouira',
+   txt:['Al final del viaje llegó al mar. Los barcos azules se mecían en el puerto y las gaviotas discutían con el viento.',
+        'La princesa escribió una postal, la dobló con cuidado y la dejó volar.'],
+   cita:'Todo viaje termina donde empieza otra historia.',
+   dato:'Essaouira, en la costa atlántica, es famosa por sus vientos. Su medina es Patrimonio de la Humanidad.',
+   datoIco:'i-brujula', premio:{img:'postal', t:'La postal', d:'Al final te espera una con tu nombre.'}}
+];
+const PINES = {'cap-1':[760,150],'cap-2':[830,262],'cap-3':[1060,520],'cap-4':[760,540],'cap-5':[470,500],'cap-6':[360,520]};
+
+/* ---------- dibujar ---------- */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$('#capitulos').innerHTML = CAPS.map((k,i)=>`
+<section class="capitulo ${i%2?'inv':''}" id="${k.id}" style="--ch:${k.c}" data-leer>
+  <div class="wrap">
+    <div class="marco reveal">
+      <div class="ventana">${k.foto?`<img class="foto" src="${k.foto}" alt="${k.ciudad}"><span class="ref">Foto de referencia</span>`:ESCENAS[k.escena]}</div>
+      ${k.heroina?`<div class="heroina papelizado" style="width:70%;left:-6%;bottom:-4%"><img src="assets/princesa-guerrera-corre.webp" alt="La princesa guerrera corriendo"></div>`:''}
+      <div class="cal" dir="rtl" lang="ar">${k.ar}</div>
+    </div>
+    <div class="texto-cap reveal">
+      <small class="num">Capítulo ${k.n.toLowerCase()} · Día ${String(k.dia).padStart(2,'0')}</small>
+      <h2 class="kufi"${k.ciudad.length>8?' style="font-size:clamp(38px,4.4vw,66px)"':''}>${k.ciudad}</h2>
+      <div class="tri"><span>${k.sub}</span><i></i><span dir="rtl" lang="ar">${k.ar}</span></div>
+      ${k.txt.map(t=>`<p>${t}</p>`).join('')}
+      <div class="cita">«${k.cita}»</div>
+      <div class="extras">
+        <div class="dato">${I(k.datoIco)}<div><b>Lugar real</b>${k.dato}</div></div>
+        <div class="premio" data-premio="${k.id}"><img src="assets/artefactos/${k.premio.img}.svg" alt=""><div><b>${k.premio.t}</b>${k.premio.d}</div></div>
+      </div>
+      <div class="cap-nav">${i<CAPS.length-1?`<a class="btn btn-arco" href="#${CAPS[i+1].id}">Ir a ${CAPS[i+1].ciudad} ${I('u-flecha')}</a>`:`<a class="btn btn-arco" href="#epilogo">Leer la postal ${I('u-flecha')}</a>`}<a class="btn btn-link" href="#mapa">Ver el mapa</a></div>
+    </div>
+  </div>
+</section>${i<CAPS.length-1?'':'<div class="banda"></div>'}`).join('');
+
+$('#pines').innerHTML = CAPS.map(k=>{const [x,y]=PINES[k.id];return `<a class="pin" data-cap="${k.id}" href="#${k.id}" style="left:${x/12.8}%;top:${y/8}%"><span class="p" style="background:${k.c}"><svg><use href="assets/iconos.svg#${k.ico}"/></svg><svg class="sello"><use href="assets/iconos.svg#khatam"/></svg></span><b>${k.ciudad}</b></a>`}).join('');
+
+$('#lista').innerHTML = CAPS.map((k,i)=>`<li data-cap="${k.id}"><a href="#${k.id}" data-cierra><span class="n">0${i+1}</span><span class="p" style="background:${k.c}"><svg><use href="assets/iconos.svg#${k.ico}"/></svg></span><span class="t">${k.ciudad} <span dir="rtl" lang="ar">${k.ar}</span></span><span class="e">${I('khatam')}<em>Por visitar</em></span></a></li>`).join('');
+
+$('#equipaje').innerHTML = CAPS.map(k=>`<figure data-cap="${k.id}"><img src="assets/artefactos/${k.premio.img}.svg" alt="">${k.premio.t}</figure>`).join('');
+
+$('#paradas').innerHTML = CAPS.map(k=>`<li data-cap="${k.id}" class="pend"><a class="parada" href="#${k.id}" style="--c:${k.c}" title="${k.ciudad}">${I(k.ico)}</a></li>`).join('');
+
+$('#postalImg').innerHTML = ESCENAS.essaouira;
+
+/* ---------- progreso (sellos) ---------- */
+let visitados = new Set(JSON.parse(localStorage.getItem('mx-visitados')||'[]'));
+function pintar(){
+  CAPS.forEach(k=>{
+    const v = visitados.has(k.id);
+    $$(`[data-cap="${k.id}"]`).forEach(el=>{el.classList.toggle('visitado',v); if(el.tagName==='FIGURE') el.classList.toggle('no',!v)});
+    $(`#lista [data-cap="${k.id}"] em`).textContent = v?'Sellado':'Por visitar';
+    $(`[data-premio="${k.id}"]`).classList.toggle('ganado',v);
+    const li = $(`#paradas [data-cap="${k.id}"]`); li.classList.toggle('pend',!v);
+  });
+  $('#contador').textContent = `Sellos: ${visitados.size} de 6`;
+}
+pintar();
+
+function aviso(t){const a=$('#aviso');a.querySelector('span').textContent=t;a.classList.add('on');clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove('on'),2600)}
+
+/* capítulo actual + sellos al visitarlo */
+let actual = null;
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  const id = e.target.id; actual = id;
+  const k = CAPS.find(c=>c.id===id);
+  $$('#paradas li').forEach(li=>li.classList.toggle('actual',li.dataset.cap===id));
+  if(k){
+    $('#dia').textContent = 'Día '+String(k.dia).padStart(2,'0');
+    $('#diaMenu').textContent = `Día ${String(k.dia).padStart(2,'0')} de 07`;
+    if(!visitados.has(id)){visitados.add(id);localStorage.setItem('mx-visitados',JSON.stringify([...visitados]));pintar();aviso(`Sello de ${k.ciudad} en tu pasaporte · ${k.premio.t}`)}
+  }
+}),{threshold:.45});
+CAPS.forEach(k=>io.observe(document.getElementById(k.id)));
+['prologo','mapa','personajes','epilogo'].forEach(id=>io.observe(document.getElementById(id)));
+
+/* aparecer al bajar */
+const io2 = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');io2.unobserve(e.target)}}),{threshold:.15});
+$$('.reveal').forEach(el=>io2.observe(el));
+
+/* encabezado y barra de ruta */
+function alDesplazar(){
+  $('#hdr').classList.toggle('solido', scrollY>40);
+  const port = $('#portada').offsetHeight;
+  $('#ruta').classList.toggle('ver', scrollY>port*.7 && scrollY < document.body.scrollHeight-innerHeight-260);
+}
+addEventListener('scroll',alDesplazar,{passive:true}); alDesplazar();
+
+/* siguiente destino */
+$('#sig').addEventListener('click',()=>{
+  const orden = ['prologo','mapa',...CAPS.map(c=>c.id),'personajes','epilogo'];
+  const i = orden.indexOf(actual);
+  const sig = orden[Math.min(i+1, orden.length-1)] || 'cap-1';
+  document.getElementById(i<0?'prologo':sig).scrollIntoView({behavior:'smooth'});
+});
+
+/* menú */
+const menu = $('#menu');
+const abrir = ()=>{if(bloqueado()){abrirAbordar();return} menu.classList.add('abierta');document.body.style.overflow='hidden'};
+const cerrar = ()=>{menu.classList.remove('abierta');document.body.style.overflow=''};
+$('#btnMenu').addEventListener('click',abrir);
+$('#btnCerrar').addEventListener('click',cerrar);
+menu.addEventListener('click',e=>{if(e.target.closest('[data-cierra]')) cerrar()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){cerrar();cerrarAbordar()}});
+
+/* idioma */
+$$('.idioma span').forEach(s=>s.addEventListener('click',()=>{if(s.dataset.l!=='es') aviso('Árabe y amazigh: muy pronto')}));
+
+/* narración en voz alta */
+let hablando=false;
+$('#btnAudio').addEventListener('click',()=>{
+  const b=$('#btnAudio');
+  if(!('speechSynthesis' in window)){aviso('Tu navegador no puede leer en voz alta');return}
+  if(hablando){speechSynthesis.cancel();hablando=false;b.classList.remove('on');return}
+  const sec = document.getElementById(actual||'prologo');
+  const partes = [...sec.querySelectorAll('h2, p, .cita')].map(n=>n.textContent.trim()).filter(Boolean).join('. ');
+  const u = new SpeechSynthesisUtterance(partes); u.lang='es-MX'; u.rate=.95;
+  const voz = speechSynthesis.getVoices().find(v=>v.lang.startsWith('es-MX'))||speechSynthesis.getVoices().find(v=>v.lang.startsWith('es'));
+  if(voz) u.voice=voz;
+  u.onend=()=>{hablando=false;b.classList.remove('on')};
+  speechSynthesis.speak(u); hablando=true; b.classList.add('on');
+});
+
+/* postal */
+$('#nombre').addEventListener('input',e=>{const v=e.target.value.trim();$('#postalNombre').textContent = v||'viajero de papel'});
+
+/* reiniciar */
+$('#reiniciar').addEventListener('click',e=>{e.preventDefault();visitados.clear();localStorage.removeItem('mx-visitados');localStorage.removeItem('mx-acceso');pintar();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{document.body.classList.add('bloqueado');$('#pase').classList.remove('rompe')},900);aviso('Pasaporte en blanco: el viaje empieza otra vez')});
+
+/* ---------- pase de abordar y contraseña ---------- */
+const CLAVE = '9d60a53f3114d72c78b8f9dfc90e12df4dc883953af961abeb80d69d0619f75b';
+const huella = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const normal = t => t.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
+const bloqueado = () => document.body.classList.contains('bloqueado');
+const ab = $('#abordar'), abForm = $('#abForm'), clave = $('#clave');
+function desbloquear(){document.body.classList.remove('bloqueado');alDesplazar()}
+if(localStorage.getItem('mx-acceso')==='1') desbloquear();
+
+function abrirAbordar(){
+  ab.hidden=false; document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ab.classList.add('ver')));
+  setTimeout(()=>clave.focus(),350);
+}
+function cerrarAbordar(){
+  if(ab.hidden) return;
+  ab.classList.remove('ver'); document.body.style.overflow='';
+  setTimeout(()=>{ab.hidden=true;abForm.classList.remove('ok');$('#pase').classList.remove('rompe')},450);
+}
+$('#pase').addEventListener('click',()=>{
+  if(!bloqueado()){document.getElementById('prologo').scrollIntoView({behavior:'smooth'});return}
+  $('#pase').classList.add('rompe');
+  setTimeout(abrirAbordar,480);
+});
+$('#abCerrar').addEventListener('click',cerrarAbordar);
+$('#abVer').addEventListener('click',()=>{const v=clave.type==='password';clave.type=v?'text':'password';$('#abVer').classList.toggle('on',v)});
+clave.addEventListener('input',()=>{$('#abError').textContent=''});
+abForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(await huella(normal(clave.value))===CLAVE){
+    $('#abError').textContent='';
+    abForm.classList.add('ok');
+    localStorage.setItem('mx-acceso','1');
+    setTimeout(()=>{
+      desbloquear(); cerrarAbordar(); clave.value='';
+      setTimeout(()=>scrollTo({top:document.getElementById('prologo').offsetTop,behavior:'smooth'}),700);
+      aviso('¡Bienvenida a bordo! Buen viaje');
+    },1500);
+  }else{
+    $('#abError').textContent = clave.value.trim() ? 'Esa no es la palabra. Intenta otra vez.' : 'Escribe tu contraseña para abordar.';
+    abForm.classList.remove('tiembla'); void abForm.offsetWidth; abForm.classList.add('tiembla');
+    clave.select();
+  }
+});
+/* mientras está bloqueado, el mapa y el menú piden el pase */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href').slice(1);
+  if(bloqueado() && id && id!=='portada'){e.preventDefault();abrirAbordar()}
+}));
+</script>
+</body>
+</html>
