@@ -406,16 +406,16 @@ $$('.idioma span').forEach(s=>s.addEventListener('click',()=>{if(s.dataset.l!=='
 $('#nombre').addEventListener('input',e=>{const v=e.target.value.trim();$('#postalNombre').textContent = v||'viajero de papel'});
 
 /* reiniciar */
-$('#reiniciar').addEventListener('click',e=>{e.preventDefault();visitados.clear();localStorage.removeItem('mx-visitados');localStorage.removeItem('mx-acceso');pintar();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{document.body.classList.add('bloqueado');$('#pase').classList.remove('rompe')},900);aviso('Pasaporte en blanco: el viaje empieza otra vez')});
+$('#reiniciar').addEventListener('click',e=>{e.preventDefault();visitados.clear();localStorage.removeItem('mx-visitados');localStorage.removeItem('mx-acceso-z');pintar();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{document.body.classList.add('bloqueado');$('#pase').classList.remove('rompe')},900);aviso('Pasaporte en blanco: el viaje empieza otra vez')});
 
 /* ---------- pase de abordar y contraseña ---------- */
-const CLAVE = '9d60a53f3114d72c78b8f9dfc90e12df4dc883953af961abeb80d69d0619f75b';
+const CLAVE = '7f3fa9b91ded57bcbc92a98a6d2857ef5e31e2b55ffaba41c39cae971bb892fa';
 const huella = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const normal = t => t.normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
+const normal = t => t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'').toLowerCase();
 const bloqueado = () => document.body.classList.contains('bloqueado');
 const ab = $('#abordar'), abForm = $('#abForm'), clave = $('#clave');
 function desbloquear(){document.body.classList.remove('bloqueado');alDesplazar()}
-if(localStorage.getItem('mx-acceso')==='1') desbloquear();
+if(localStorage.getItem('mx-acceso-z')==='1') desbloquear();
 
 function abrirAbordar(){
   ab.hidden=false; document.body.style.overflow='hidden';
@@ -440,7 +440,7 @@ abForm.addEventListener('submit',async e=>{
   if(await huella(normal(clave.value))===CLAVE){
     $('#abError').textContent='';
     abForm.classList.add('ok');
-    localStorage.setItem('mx-acceso','1');
+    localStorage.setItem('mx-acceso-z','1');
     setTimeout(()=>{
       desbloquear(); cerrarAbordar(); clave.value='';
       setTimeout(()=>scrollTo({top:document.getElementById('prologo').offsetTop,behavior:'smooth'}),700);
