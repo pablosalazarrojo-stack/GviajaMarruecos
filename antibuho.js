@@ -50,7 +50,7 @@ const ESTADOS = {
   sueno:{despierta:['ab-ojo','Despierta',''],duerme:['ab-zzz','A dormir','on-noche'],dormita:['ab-zzz','Dormita si puedes','on-tenue'],resiste:['ab-ojo','Resiste despierta','on-no']}
 };
 const barra=q('#mBarra'); barra.max = M.length-1;
-q('#tramo').innerHTML = TRAMOS.map(([k,n])=>`<span data-tr="${k}">${n}</span>`).join('');
+q('#tramo').innerHTML = TRAMOS.map(([k,n])=>`<li data-tr="${k}">${n}</li>`).join('');
 let enVivo=false;
 
 function pintarSem(el,[ic,txt,cls]){ el.className='s '+cls; el.querySelector('use').setAttribute('href','#'+ic); el.querySelector('span').textContent=txt; }
@@ -64,7 +64,7 @@ function mostrar(i){
   q('#mCosas').innerHTML=m.cosas.map(c=>`<li>${c}</li>`).join('');
   q('#tablero').dataset.luz=m.luz; q('#tablero').classList.toggle('clave',!!m.clave);
   pintarSem(q('#sLuz'),ESTADOS.luz[m.luz]); pintarSem(q('#sMate'),ESTADOS.mate[m.mate]); pintarSem(q('#sSueno'),ESTADOS.sueno[m.sueno]);
-  qq('#tramo span').forEach(s=>s.classList.toggle('on',s.dataset.tr===m.tr));
+  qq('#tramo li').forEach(s=>s.classList.toggle('on',s.dataset.tr===m.tr));
   const c=q('#mCuenta');
   if(enVivo){
     const t=ahoraT(), sig=M[i+1];
@@ -96,18 +96,33 @@ qq('#quiz .ops button').forEach(b=>b.addEventListener('click',()=>{
   if(r==='si') avisar('¡Bien! El búho no te engaña');
 }));
 const cb=q('#cieloBarra'), cielo=q('#cielo');
+const P = x => `<g filter="url(#pp)">${x}</g>`;
+const casaB = (x,y,w,h,c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><path d="M${x+w/2-7} ${y+h}v-15a7 7 0 0 1 14 0v15z" fill="#2846B8"/><rect x="${x+7}" y="${y+9}" width="8" height="11" rx="4" fill="#2846B8" opacity=".85"/><rect x="${x+w-15}" y="${y+9}" width="8" height="11" rx="4" fill="#2846B8" opacity=".85"/>`;
+q('#escenaLuz').innerHTML = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect id="cieloFondo" width="400" height="300" fill="#1F2550" style="transition:fill .5s"/>
+  <g id="estrellasL" style="transition:opacity .5s">${[[40,40],[90,90],[150,30],[260,60],[330,40],[370,110],[210,100]].map(([x,y])=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" fill="#E6C875" transform="rotate(45 ${x} ${y})"/>`).join('')}</g>
+  <g id="astro">${P('<circle r="24" fill="#EDB92E"/><circle r="17" fill="#F2D36A"/>')}</g>
+  <g id="lunaL">${P('<path d="M330 40a30 30 0 1 0 24 50a25 25 0 1 1-24-50z" fill="#F3EADB"/>')}</g>
+  ${P('<path d="M0 225c60-14 120-10 190-4s150 2 210-8V300H0z" fill="#D9C3A0"/>')}
+  ${P('<rect x="250" y="120" width="26" height="110" fill="#EFE6D6"/><rect x="250" y="134" width="26" height="9" fill="#3F6B4E"/><path d="M247 120h32l-6-10h-20z" fill="#3F6B4E"/><rect x="259" y="96" width="8" height="14" fill="#EFE6D6"/><circle cx="263" cy="92" r="4" fill="#C9A14A"/><path d="M258 160v-10a5 5 0 0 1 10 0v10z M258 190v-10a5 5 0 0 1 10 0v10z" fill="#2846B8"/>')}
+  ${P(casaB(20,180,70,52,'#F7F1E6')+casaB(96,166,64,66,'#EFE6D6')+casaB(168,186,70,46,'#F7F1E6')+casaB(290,176,80,56,'#EFE6D6'))}
+  ${P('<path d="M0 255c90-12 200-8 400 0V300H0z" fill="#C9A27A"/>')}
+  ${P('<path d="M352 268c3-30 2-58-4-80" stroke="#6B4A32" stroke-width="6" fill="none"/><path d="M348 190c-14-16-36-16-52-6M348 190c14-16 36-16 52-6M348 190c-8-20-22-32-40-32M348 190c8-20 22-32 40-32" stroke="#4F5A2C" stroke-width="7" fill="none" stroke-linecap="round"/>')}
+</svg>`;
 function pintarCielo(){
   const v=+cb.value, h=`${String(Math.floor(v/60)).padStart(2,'0')}:${String(v%60).padStart(2,'0')}`;
   q('#cieloHora').textContent=h;
-  let z,msg;
-  if(v<505){z='noche';msg='Todavía no amanece. Vas en el avión, en penumbra.';}
-  else if(v<720){z='retrasa';msg='Esta luz RETRASA tu reloj. Persiana abajo y lentes oscuros.';}
-  else if(v<1045){z='adelanta';msg='Esta luz ADELANTA tu reloj. ¡Fuera lentes y a la calle!';}
-  else {z='noche';msg='Ya se metió el sol (17:25). Se acabó la luz útil del día.';}
+  let z,msg,fondo;
+  if(v<505){z='noche';fondo='#1F2550';msg='Todavía no amanece. Vas en el avión, en penumbra.';}
+  else if(v<720){z='retrasa';fondo='#F2D3B8';msg='Esta luz retrasa tu reloj. Persiana abajo y lentes oscuros.';}
+  else if(v<1045){z='adelanta';fondo='#CFE3F0';msg='Esta luz adelanta tu reloj. ¡Fuera lentes y a la calle!';}
+  else {z='noche';fondo='#1F2550';msg='Ya se metió el sol (17:25). Se acabó la luz útil del día.';}
   cielo.dataset.z=z; q('#cieloMsg').textContent=msg;
-  const p=(v-480)/600, ang=Math.PI*(1-p);
-  const astro=q('#astro'); astro.style.left=`${50+46*Math.cos(ang)}%`; astro.style.top=`${88-78*Math.sin(ang)}%`;
-  astro.querySelector('use').setAttribute('href', (v<505||v>=1045)?'#ab-luna':'#ab-sol');
+  q('#cieloFondo').setAttribute('fill',fondo);
+  const noche = z==='noche';
+  q('#estrellasL').style.opacity = noche?1:0; q('#lunaL').style.opacity = noche?1:0; q('#astro').style.opacity = noche?0:1;
+  const p=Math.min(1,Math.max(0,(v-505)/(1045-505)));
+  q('#astro').setAttribute('transform',`translate(${30+340*p} ${236-176*Math.sin(Math.PI*p)})`);
 }
 cb.addEventListener('input',pintarCielo); pintarCielo();
 
@@ -149,7 +164,7 @@ qq('#kit input').forEach(x=>x.addEventListener('change',()=>{
 pintarKit();
 
 /* ---------- medidor del mate ---------- */
-const taza = (f=1) => `<svg viewBox="0 0 40 40" class="taza" style="--f:${f}"><path d="M6 12h24v14a10 10 0 0 1-10 10h-4A10 10 0 0 1 6 26z" fill="#F3EADB" stroke="#3A1F15" stroke-width="2"/><rect x="8" y="${14+20*(1-f)}" width="20" height="${20*f}" rx="3" fill="#6B4A32"/><path d="M30 16h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#3A1F15" stroke-width="2"/><path d="M14 4c-2 3 2 4 0 7M20 4c-2 3 2 4 0 7" stroke="#A36E3C" stroke-width="1.6" fill="none"/></svg>`;
+const taza = (f=1) => `<svg viewBox="0 0 48 48" class="taza"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16h26v12a12 12 0 0 1-12 12h-2A12 12 0 0 1 8 28z"/><path d="M34 19h3.5a5 5 0 0 1 0 10H33"/><path d="M5 44h34"/><path d="M16 4c-2 3 2 5 0 8M23 4c-2 3 2 5 0 8"/></g><rect x="10.5" y="${19+17*(1-f)}" width="21" height="${17*f}" rx="${f<1?3:7}" fill="#A36E3C" opacity=".8"/><path d="M21 24l1.6 2.4-1.6 2.4-1.6-2.4z" fill="#C9A14A"/></svg>`;
 function pintarTazas(m){
   qq('.ab-tazas .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));
   if(m=='1'){ q('#tazas').innerHTML=taza(); q('#tazasTxt').innerHTML='<b>Un mate ≈ 80 mg de cafeína.</b> Más o menos una taza de café.'; }
