@@ -27,9 +27,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Marruecos">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="estilo.css">
-<link rel="stylesheet" href="sitio.css">
-<link rel="stylesheet" href="antibuho.css">
+<link rel="stylesheet" href="estilo.css?v=1217b">
+<link rel="stylesheet" href="sitio.css?v=1217b">
+<link rel="stylesheet" href="antibuho.css?v=1217b">
 </head>
 <body class="grano bloqueado">
 
@@ -480,8 +480,25 @@
 <footer class="pie resto">
   <div class="kufi">Marruecos</div>
   <p>Un viaje de papel · رحلة من ورق · ⵍⵎⵖⵔⵉⴱ</p>
-  <p><a href="#" id="reiniciar" style="border-bottom:1px solid var(--oro)">Empezar el viaje de nuevo</a></p>
+  <div class="pie-acciones">
+    <button class="btn pie-cerrar" id="cerrarSesion">Cerrar</button>
+    <button class="btn pie-nuevo" id="reiniciar">Comenzar el viaje de nuevo</button>
+  </div>
 </footer>
+
+<!-- AVISO ANTES DE BORRAR -->
+<div class="confirma" id="confirma" role="alertdialog" aria-modal="true" aria-labelledby="cfTit" aria-describedby="cfTxt" hidden>
+  <div class="cf-carta">
+    <span class="cf-sello" aria-hidden="true">!</span>
+    <h3 id="cfTit">¿Comenzar el viaje de nuevo?</h3>
+    <p id="cfTxt">Se borra todo lo que ya guardaste en este celular: lo que palomeaste de tu maleta y las noches marcadas en el pastillero. Esto no se puede deshacer, y vas a tener que poner otra vez tu contraseña.</p>
+    <p class="cf-tip">Si solo quieres salir, usa <b>Cerrar</b>: tu información se queda guardada.</p>
+    <div class="cf-botones">
+      <button class="btn btn-link" id="cfNo">Mejor no</button>
+      <button class="btn btn-arco" id="cfSi">Sí, borrar y comenzar</button>
+    </div>
+  </div>
+</div>
 
 <!-- MENÚ -->
 <div class="capa" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
@@ -669,7 +686,17 @@ $$('.idioma span').forEach(s=>s.addEventListener('click',()=>{if(s.dataset.l!=='
 $('#nombre').addEventListener('input',e=>{const v=e.target.value.trim();$('#postalNombre').textContent = v});
 
 /* reiniciar */
-$('#reiniciar').addEventListener('click',e=>{e.preventDefault();visitados.clear();localStorage.removeItem('mx-visitados');localStorage.removeItem('mx-acceso-z');pintar();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{document.body.classList.add('bloqueado');$('#pase').classList.remove('rompe')},900);aviso('Pasaporte en blanco: el viaje empieza otra vez')});
+function cerrarSesion(msg){localStorage.removeItem('mx-acceso-z');scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{document.body.classList.add('bloqueado');$('#pase').classList.remove('rompe')},700);if(msg)aviso(msg)}
+$('#cerrarSesion').addEventListener('click',()=>cerrarSesion('Cerrado. Para volver a entrar, usa tu contraseña'));
+const cf=$('#confirma');
+function abrirConfirma(){cf.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>cf.classList.add('ver')));setTimeout(()=>$('#cfNo').focus(),300)}
+function cerrarConfirma(){cf.classList.remove('ver');document.body.style.overflow='';setTimeout(()=>cf.hidden=true,300)}
+$('#reiniciar').addEventListener('click',abrirConfirma);
+$('#cfNo').addEventListener('click',cerrarConfirma);
+cf.addEventListener('click',e=>{if(e.target===cf)cerrarConfirma()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cf.hidden)cerrarConfirma()});
+$('#cfSi').addEventListener('click',()=>{['mx-visitados','ab-kit','ab-kit2','ab-mela','mx-acceso-z'].forEach(k=>localStorage.removeItem(k));sessionStorage.setItem('mx-borrado','1');scrollTo(0,0);location.reload()});
+if(sessionStorage.getItem('mx-borrado')){sessionStorage.removeItem('mx-borrado');setTimeout(()=>aviso('Todo en blanco: el viaje empieza otra vez'),600)}
 
 /* ---------- pase de abordar y contraseña ---------- */
 const CLAVE = '7f3fa9b91ded57bcbc92a98a6d2857ef5e31e2b55ffaba41c39cae971bb892fa';
@@ -721,6 +748,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   if(bloqueado() && id && id!=='portada'){e.preventDefault();abrirAbordar()}
 }));
 </script>
-<script src="antibuho.js"></script>
+<script src="antibuho.js?v=1217b"></script>
 </body>
 </html>
