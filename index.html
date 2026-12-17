@@ -29,6 +29,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="estilo.css">
 <link rel="stylesheet" href="sitio.css">
+<link rel="stylesheet" href="antibuho.css">
 </head>
 <body class="grano bloqueado">
 
@@ -52,8 +53,8 @@
   <a class="marca" href="#portada"><svg><use href="assets/iconos.svg#mark"/></svg>Marruecos</a>
   <div class="hdr-der">
     <div class="idioma" aria-label="Idioma"><span class="on" data-l="es">ES</span><span class="ar" data-l="ar">ع</span><span class="tf" data-l="zgh">ⵣ</span></div>
-    <a class="icon-btn" href="#mapa" aria-label="Ver el mapa"><svg class="ico"><use href="assets/iconos.svg#u-mapa"/></svg></a>
-    <button class="menu-btn" id="btnMenu" aria-label="Abrir el menú"><svg class="ico"><use href="assets/iconos.svg#u-menu"/></svg><span>Menú</span></button>
+    <a class="icon-btn oculto" href="#mapa" aria-label="Ver el mapa"><svg class="ico"><use href="assets/iconos.svg#u-mapa"/></svg></a>
+    <button class="menu-btn oculto" id="btnMenu" aria-label="Abrir el menú"><svg class="ico"><use href="assets/iconos.svg#u-menu"/></svg><span>Menú</span></button>
   </div>
 </header>
 
@@ -117,8 +118,294 @@
 
 <div class="banda resto"></div>
 
-<!-- PRÓLOGO -->
-<section class="prologo resto" id="prologo" data-leer>
+<!-- OPERACIÓN ANTI-BÚHO -->
+<section class="anti resto" id="antibuho">
+
+  <!-- íconos de papel -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ab-sol" viewBox="0 0 32 32"><circle cx="16" cy="16" r="7" fill="#EDB92E"/><g stroke="#C9A14A" stroke-width="2.6" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l2.8 2.8M23.2 23.2L26 26M6 26l2.8-2.8M23.2 8.8L26 6"/></g></symbol>
+    <symbol id="ab-luna" viewBox="0 0 32 32"><path d="M20 4a12 12 0 1 0 8 19A10 10 0 0 1 20 4z" fill="#E6C875"/></symbol>
+    <symbol id="ab-lentes" viewBox="0 0 32 32"><path d="M2 12h28" stroke="#1C1714" stroke-width="2"/><rect x="3" y="11" width="11" height="9" rx="4" fill="#1C1714"/><rect x="18" y="11" width="11" height="9" rx="4" fill="#1C1714"/><path d="M5 13l4 0" stroke="#7a8794" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="ab-mate" viewBox="0 0 32 32"><path d="M21 2l-5 14" stroke="#C9A14A" stroke-width="2.4" stroke-linecap="round"/><path d="M8 13h16c1 9-2 16-8 16S7 22 8 13z" fill="#7A4A2A"/><path d="M8 13h16" stroke="#4F5A2C" stroke-width="3"/><path d="M11 20c2 1 8 1 10 0" stroke="#C9A27A" stroke-width="1.6" fill="none"/></symbol>
+    <symbol id="ab-pastilla" viewBox="0 0 32 32"><g transform="rotate(-40 16 16)"><rect x="4" y="11" width="24" height="10" rx="5" fill="#F3EADB" stroke="#7A1A12" stroke-width="1.6"/><path d="M16 11h7a5 5 0 0 1 0 10h-7z" fill="#2846B8"/></g></symbol>
+    <symbol id="ab-zzz" viewBox="0 0 32 32"><path d="M4 18h8l-8 9h8M15 7h6l-6 7h6M23 2h5l-5 5h5" stroke="#2846B8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ab-avion" viewBox="0 0 32 32"><path d="M29 15.5c0-1.2-1-2-2.2-2H20L13 3h-3l3.5 10.5H7L4.5 10H2l2 6-2 6h2.5L7 18.5h6.5L10 29h3l7-10.5h6.8c1.2 0 2.2-.8 2.2-2z" fill="#7A1A12"/></symbol>
+    <symbol id="ab-alarma" viewBox="0 0 32 32"><circle cx="16" cy="18" r="10" fill="#F3EADB" stroke="#7A1A12" stroke-width="2.4"/><path d="M16 12v6l4 3" stroke="#1C1714" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M4 8l5-4M28 8l-5-4" stroke="#7A1A12" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="ab-ojo" viewBox="0 0 32 32"><path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9S2 16 2 16z" fill="#F3EADB" stroke="#1C1714" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#1C1714"/></symbol>
+  </svg>
+
+  <!-- PORTADILLA -->
+  <header class="ab-hero">
+    <div class="wrap ab-hero-in">
+      <div class="ab-buho" aria-hidden="true">
+        <svg viewBox="0 0 220 220">
+          <g filter="url(#pp)">
+            <path d="M48 62L58 22 84 50z M172 62L162 22 136 50z" fill="#5A3A24"/>
+            <ellipse cx="110" cy="122" rx="66" ry="78" fill="#6B4A32"/>
+            <ellipse cx="110" cy="142" rx="42" ry="50" fill="#C9A27A"/>
+            <path d="M84 128q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0M80 150q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0M86 172q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0" stroke="#A9825A" stroke-width="3" fill="none"/>
+            <circle cx="84" cy="94" r="27" fill="#F3EADB"/><circle cx="136" cy="94" r="27" fill="#F3EADB"/>
+            <circle class="pupila" cx="84" cy="96" r="12" fill="#1C1714"/><circle class="pupila" cx="136" cy="96" r="12" fill="#1C1714"/>
+            <circle cx="88" cy="91" r="3.5" fill="#F3EADB"/><circle cx="140" cy="91" r="3.5" fill="#F3EADB"/>
+            <path d="M110 108l-10 8 10 16 10-16z" fill="#EDB92E"/>
+            <path d="M88 198l-6 10M96 198v12M124 198v12M132 198l6 10" stroke="#EDB92E" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <circle cx="110" cy="114" r="100" fill="none" stroke="#7A1A12" stroke-width="13" opacity=".92"/>
+          <path d="M40 44L180 184" stroke="#7A1A12" stroke-width="13" stroke-linecap="round" opacity=".92"/>
+        </svg>
+      </div>
+      <div class="ab-hero-txt">
+        <span class="etq">Expediente secreto · CDMX → Casablanca · 17 al 19 de diciembre</span>
+        <h2 class="kufi">Operación<br>Anti‑búho</h2>
+        <p class="ab-lead">Georgina: el jet lag es un búho que quiere tenerte despierta de noche y dormida de día. Este es el plan para ganarle.</p>
+        <div class="ab-datos">
+          <div class="ab-dato"><b>+7 h</b><span>hacia el este, la dirección difícil</span></div>
+          <div class="ab-dato"><b>5 a 7 días</b><span>tardaría tu cuerpo en ajustarse solo</span></div>
+          <div class="ab-dato meta"><b>Meta del viernes 19</b><span>llegar sin deuda de sueño y con el reloj 2 a 3 horas adelantado. Con eso funcionas bien.</span></div>
+        </div>
+      </div>
+    </div>
+    <nav class="ab-indice" aria-label="Partes del plan">
+      <a href="#ab-armas">Tus armas</a><a href="#ab-ahora">¿Qué toca ahora?</a><a href="#ab-luz">La trampa de la luz</a><a href="#ab-reglas">5 reglas</a><a href="#ab-kit">Tu maleta</a><a href="#ab-mate">El mate</a><a href="#ab-mela">Melatonina</a><a href="#ab-alarmas">Alarmas</a><a href="#ab-planb">Plan B</a>
+    </nav>
+  </header>
+
+  <!-- TRES ARMAS -->
+  <div class="ab-bloque" id="ab-armas">
+    <div class="wrap">
+      <span class="etq">Capítulo 1</span>
+      <h3 class="kufi">Tus tres armas</h3>
+      <p class="ab-intro">Todo el plan se apoya en tres cosas. Ninguna es difícil; lo difícil es hacerlas a la hora correcta.</p>
+      <div class="ab-armas">
+        <article class="ab-arma uno"><svg class="big"><use href="#ab-sol"/></svg><small>Arma 1 · la más potente</small><h4>La luz</h4><p>En el momento correcto mueve tu reloj más que cualquier pastilla. En el momento equivocado lo mueve al revés.</p></article>
+        <article class="ab-arma"><svg class="big"><use href="#ab-pastilla"/></svg><small>Arma 2</small><h4>La melatonina</h4><p>Ayuda, pero solo si la tomas a su hora: las 21:00 de Casablanca. A destiempo estorba.</p></article>
+        <article class="ab-arma"><svg class="big"><use href="#ab-zzz"/></svg><small>Arma 3</small><h4>Una noche larga</h4><p>La del jueves 18: 9 horas de corrido. Ahí pagas toda la deuda de sueño del viaje.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUÉ TOCA AHORA -->
+  <div class="ab-bloque ab-viaje" id="ab-ahora">
+    <div class="wrap">
+      <span class="etq">Capítulo 2</span>
+      <h3 class="kufi">¿Qué toca ahora?</h3>
+      <p class="ab-intro">Mueve la barra por el viaje o toca «Ahora» y la página te dice qué hacer en este momento.</p>
+
+      <div class="ab-tablero" id="tablero" data-luz="busca">
+        <div class="ab-tramo" id="tramo"></div>
+        <div class="ab-relojes">
+          <div class="ab-reloj"><small>Ciudad de México</small><b id="rCdmx">--:--</b><i id="dCdmx"></i></div>
+          <div class="ab-reloj"><small>Canadá</small><b id="rCan">--:--</b><i id="dCan"></i></div>
+          <div class="ab-reloj cas"><small>Casablanca</small><b id="rCas">--:--</b><i id="dCas"></i></div>
+        </div>
+        <div class="ab-momento">
+          <span class="ab-fase" id="mFase"></span>
+          <h4 id="mTit"></h4>
+          <ul id="mCosas"></ul>
+          <p class="ab-cuenta" id="mCuenta"></p>
+        </div>
+        <div class="ab-semaforo">
+          <div class="s" id="sLuz"><svg><use href="#ab-sol"/></svg><span></span></div>
+          <div class="s" id="sMate"><svg><use href="#ab-mate"/></svg><span></span></div>
+          <div class="s" id="sSueno"><svg><use href="#ab-zzz"/></svg><span></span></div>
+        </div>
+        <div class="ab-control">
+          <button class="ab-flecha" id="mAnt" aria-label="Momento anterior">‹</button>
+          <input type="range" id="mBarra" min="0" max="10" value="0" aria-label="Momento del viaje">
+          <button class="ab-flecha" id="mSig" aria-label="Momento siguiente">›</button>
+          <button class="ab-ahora" id="mAhora">Ahora</button>
+        </div>
+      </div>
+      <p class="ab-nota">Horarios con un supuesto: primer vuelo de unas 5 horas, escala de 3 y transatlántico de unas 7. Si cambian, lee el Plan B.</p>
+    </div>
+  </div>
+
+  <!-- LA TRAMPA DE LA LUZ -->
+  <div class="ab-bloque" id="ab-luz">
+    <div class="wrap">
+      <span class="etq">Capítulo 3</span>
+      <h3 class="kufi">La trampa de la luz</h3>
+
+      <div class="ab-dosrelojes">
+        <div><small>Aterrizas en Casablanca</small><b>11:00</b><span>jueves 18, a media mañana</span></div>
+        <div class="cuerpo"><small>Tu cuerpo cree que son las</small><b>04:00</b><span>de la madrugada</span></div>
+      </div>
+
+      <div class="ab-quiz" id="quiz">
+        <p class="q">Aterrizas a las 11:00 y Casablanca brilla de sol. ¿Qué haces?</p>
+        <div class="ops">
+          <button data-r="no1">¡Salgo al sol de inmediato!</button>
+          <button data-r="si">Lentes oscuros hasta las 12:00. Después, sol a lo bestia.</button>
+          <button data-r="no2">Me echo una siesta larga en el hotel.</button>
+        </div>
+        <p class="res" id="quizRes" role="status"></p>
+      </div>
+
+      <div class="ab-cielo" id="cielo" data-z="noche">
+        <div class="arco-sol"><svg class="astro" id="astro"><use href="#ab-sol"/></svg></div>
+        <span class="marca12">12:00<br><small>tu amanecer biológico</small></span>
+        <div class="ab-cielo-txt"><b id="cieloHora">10:00</b><p id="cieloMsg"></p></div>
+        <input type="range" id="cieloBarra" min="480" max="1080" step="5" value="600" aria-label="Hora del jueves 18 en Casablanca">
+        <div class="ab-escala"><span>08:00</span><span>12:00</span><span>18:00</span></div>
+      </div>
+      <p class="ab-intro">La regla: la luz que llega <b>antes</b> de tu amanecer biológico retrasa el reloj; la que llega <b>después</b> lo adelanta. El jueves 18 tu amanecer biológico cae cerca del mediodía, no cuando sale el sol de verdad (08:25). Cada día llega como una hora antes: el 19 tu luz empieza a las 09:30.</p>
+    </div>
+  </div>
+
+  <!-- 5 REGLAS -->
+  <div class="ab-bloque ab-oscuro" id="ab-reglas">
+    <div class="wrap">
+      <span class="etq">Capítulo 4</span>
+      <h3 class="kufi">Las 5 reglas que no se negocian</h3>
+      <p class="ab-intro">Toca cada tarjeta para ver por qué.</p>
+      <div class="ab-reglas" id="reglas">
+        <button class="ab-regla"><span class="ab-frente"><em>1</em><svg><use href="#ab-lentes"/></svg><b>Lentes oscuros del amanecer del 18 (08:25) hasta el mediodía</b></span><span class="ab-atras">Es la luz que más te puede retrasar el reloj. Si solo haces una cosa de todo el plan, que sea esta.</span></button>
+        <button class="ab-regla"><span class="ab-frente"><em>2</em><svg><use href="#ab-mate"/></svg><b>Termo cerrado en toda la escala de Canadá</b></span><span class="ab-atras">Una mateada ahí te cuesta el sueño del transatlántico y, por la teobromina que dura horas, parte del jueves 18.</span></button>
+        <button class="ab-regla"><span class="ab-frente"><em>3</em><svg><use href="#ab-alarma"/></svg><b>Último sorbo: 13:00 el 18 y 11:00 el 19</b></span><span class="ab-atras">Se cuenta desde la última cebada, no desde la primera. «Mi último mate fue a la una» no vale si cebaste hasta las tres.</span></button>
+        <button class="ab-regla"><span class="ab-frente"><em>4</em><svg><use href="#ab-avion"/></svg><b>Cero alcohol en todo el trayecto</b></span><span class="ab-atras">El alcohol rompe el sueño profundo, y en este viaje cada hora de sueño cuenta.</span></button>
+        <button class="ab-regla"><span class="ab-frente"><em>5</em><svg><use href="#ab-luna"/></svg><b>No te duermas antes de las 21:00 del 18, pase lo que pase</b></span><span class="ab-atras">Si te duermes a las 19:00, despiertas a las 3 de la mañana y el viernes amaneces peor que el jueves.</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KIT -->
+  <div class="ab-bloque" id="ab-kit">
+    <div class="wrap ab-kit-in">
+      <div>
+        <span class="etq">Capítulo 5</span>
+        <h3 class="kufi">Tu maleta de mano</h3>
+        <p class="ab-intro">Todo va en el equipaje de mano. Si tu maleta documentada se retrasa, el jueves 18 es el día que no puedes improvisar. Palomea lo que ya empacaste.</p>
+        <div class="ab-progreso"><div class="barra"><i id="kitBarra"></i></div><span id="kitCuenta">0 de 13</span></div>
+        <span class="ab-sello-kit" id="kitSello">Maleta aprobada</span>
+      </div>
+      <div class="ab-lista" id="kit"></div>
+    </div>
+  </div>
+
+  <!-- MATE -->
+  <div class="ab-bloque ab-mate" id="ab-mate">
+    <div class="wrap">
+      <span class="etq">Capítulo 6</span>
+      <h3 class="kufi">El medidor del mate</h3>
+      <p class="ab-intro">El mate no es lo mismo que un café. Te ayuda en una cosa y te puede sabotear en otra.</p>
+      <div class="ab-mate-grid">
+        <div class="ab-tazas hoja">
+          <div class="tabs"><button class="on" data-m="1">Un mate</button><button data-m="2">Una mateada</button></div>
+          <div class="tazas" id="tazas"></div>
+          <p id="tazasTxt"></p>
+        </div>
+        <div class="ab-vida hoja">
+          <h4>¿Cuánto te dura en el cuerpo?</h4>
+          <p class="mini">Vida media: el tiempo que tarda tu cuerpo en eliminar la mitad.</p>
+          <div class="fila"><span>Cafeína</span><div class="pista"><i style="left:20.8%;width:20.9%"></i></div><b>2.5 a 5 h</b></div>
+          <div class="fila larga"><span>Teobromina</span><div class="pista"><i style="left:58.3%;width:41.7%"></i></div><b>7 a 12 h</b></div>
+          <div class="eje"><span>0 h</span><span>6 h</span><span>12 h</span></div>
+          <p class="mini"><b>A favor:</b> la cafeína del mate entra poco a poco, sin pico ni caída. Justo lo que necesitas el 18 para aguantar despierta. <b>En contra:</b> la teobromina se queda horas y puede arruinar tu noche larga.</p>
+        </div>
+      </div>
+      <h4 class="ab-sub">Los cortes</h4>
+      <div class="ab-cortes">
+        <div class="corte si"><small>Hoy, en CDMX</small><b>Último sorbo 10:00</b><span>hora de México</span></div>
+        <div class="corte no"><small>Vuelo 1</small><b>Termo cerrado</b><span>en Casablanca ya es de noche</span></div>
+        <div class="corte no"><small>Escala en Canadá</small><b>Termo cerrado</b><span>regla dura</span></div>
+        <div class="corte si"><small>Vuelo 2, al despertar</small><b>Mate 07:30</b><span>pide agua caliente con el carrito</span></div>
+        <div class="corte si"><small>Jueves 18</small><b>11:30 a 13:00</b><span>último sorbo 13:00</span></div>
+        <div class="corte si"><small>Viernes 19</small><b>07:15 a 09:30</b><span>corte absoluto 11:00</span></div>
+      </div>
+      <details class="ab-det">
+        <summary>Logística del mate (7 tips)</summary>
+        <ul>
+          <li><b>Termo vacío al pasar seguridad</b>, en México y en Canadá si vuelves a pasar el filtro. Lo rellenas del otro lado; lleno, lo pierdes.</li>
+          <li><b>Agua caliente a bordo:</b> te la dan sin problema. Pídela cuando pase el carrito, no con el timbre a media noche.</li>
+          <li><b>Lleva yerba para toda la estancia, con margen.</b> En Marruecos no la consigues: allá se toma té de menta.</li>
+          <li><b>Puede ir documentada o de mano.</b> Es hoja seca. Si preguntan en la aduana: té de hierbas para consumo personal.</li>
+          <li><b>Bombilla y termo en el equipaje de mano.</b> Si tu maleta se retrasa, el 18 los necesitas.</li>
+          <li><b>En los días de viaje, mate sola.</b> En ronda compartida pierdes la cuenta de las cebadas y de la hora del último sorbo.</li>
+          <li><b>Cuenta como hidratación</b>, una ventaja frente al café en la cabina seca. Aun así, toma agua aparte.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+  <!-- MELATONINA -->
+  <div class="ab-bloque" id="ab-mela">
+    <div class="wrap">
+      <span class="etq">Capítulo 7</span>
+      <h3 class="kufi">El pastillero</h3>
+      <p class="ab-intro">Siempre a las <b>21:00 hora de Casablanca</b>. Toca cada noche cuando ya la hayas tomado.</p>
+      <div class="ab-pastillero" id="pastillero"></div>
+      <div class="ab-mela-reglas">
+        <div class="hoja"><h4>Cuál comprar</h4><p>0.5 a 1 mg de <b>liberación inmediata</b>. La de liberación prolongada funciona peor para esto. Para adelantar el reloj, la dosis baja basta.</p></div>
+        <div class="hoja alerta"><h4>La hora importa más que la dosis</h4><p>Tomada temprano en el día da sueño y retrasa tu ajuste. Por eso no hay dosis en el transatlántico, aunque a las 08:00 te estés cayendo de sueño.</p></div>
+        <div class="hoja"><h4>Nota médica</h4><p>Hay reportes de daño en personas con epilepsia o que toman warfarina. Si tomas algún anticoagulante o anticonvulsivo, consúltalo antes. Esto no sustituye lo que te diga tu médico.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALARMAS -->
+  <div class="ab-bloque ab-oscuro" id="ab-alarmas">
+    <div class="wrap">
+      <span class="etq">Capítulo 8</span>
+      <h3 class="kufi">Tus alarmas</h3>
+      <p class="ab-intro">Prográmalas antes de salir. En el viaje vas a estar demasiado cansada para calcular horarios. <b>En cuanto abordes el primer vuelo, cambia el reloj del celular a hora de Casablanca.</b></p>
+      <a class="btn btn-arco ab-cal" href="antibuho-alarmas.ics" download>Agregar todas a mi calendario <svg class="ico"><use href="#ab-alarma"/></svg></a>
+      <p class="ab-nota claro">Llegan como avisos del calendario. Para que suenen fuerte, ponlas también en el reloj del celular.</p>
+      <ol class="ab-alarmas" id="alarmas"></ol>
+    </div>
+  </div>
+
+  <!-- PLAN B -->
+  <div class="ab-bloque" id="ab-planb">
+    <div class="wrap">
+      <span class="etq">Capítulo 9</span>
+      <h3 class="kufi">Plan B</h3>
+      <p class="ab-intro">Pase lo que pase con los vuelos, estas cuatro anclas no se mueven:</p>
+      <ol class="ab-anclas">
+        <li><svg><use href="#ab-pastilla"/></svg>Melatonina cerca de las 21:00 de Casablanca.</li>
+        <li><svg><use href="#ab-lentes"/></svg>Lentes oscuros desde que amanece hasta el mediodía del 18.</li>
+        <li><svg><use href="#ab-sol"/></svg>Luz fuerte del mediodía a las 17:00 del 18.</li>
+        <li><svg><use href="#ab-zzz"/></svg>Dormir de 22:00 a 07:00 la noche del 18.</li>
+      </ol>
+      <div class="ab-acordeon">
+        <details><summary>¿Y si la escala se alarga?</summary><p>Sigues igual: termo cerrado, lentes puestos, penumbra. Seis horas en vez de tres no cambian la estrategia, solo la hacen más incómoda. Busca una sala de descanso o un rincón oscuro.</p></details>
+        <details><summary>¿Y si pierdo la conexión y llego de noche el 18?</summary><p>Te saltas la luz de ese día, que ya no existe. Cena ligera, melatonina al llegar al hotel y a dormir de corrido. El 19 se vuelve tu día de luz fuerte desde las 09:30. El plan funciona casi igual: solo pierdes un día de adelanto.</p></details>
+        <details><summary>¿Y si mi maleta llega tarde?</summary><p>Por eso el kit va en la mano. Si aun así te faltan los lentes oscuros, cómprate unos en el aeropuerto antes de salir: es lo único que no se puede sustituir.</p></details>
+        <details><summary>¿Y si no dormí nada en los vuelos?</summary><p>No cambies el plan. La tentación es una siesta larga al llegar, y es lo peor que puedes hacer. Máximo 25 minutos con alarma antes de las 15:00, mucha luz, y a las 21:00 te duermes fácil. Una noche sin dormir se recupera en una noche larga; un reloj mal ajustado tarda días.</p></details>
+      </div>
+
+      <h4 class="ab-sub">Y después del viernes</h4>
+      <div class="ab-escalera">
+        <div style="--h:1"><b>19 dic</b><span>luz desde 09:30</span></div>
+        <div style="--h:2"><b>20 dic</b><span>luz desde 09:00</span></div>
+        <div style="--h:3"><b>21 dic</b><span>luz desde 08:30</span></div>
+        <div style="--h:4" class="fin"><b>22 o 23</b><span>¡sincronizada!</span></div>
+      </div>
+      <p class="ab-intro">Cada mañana empiezas la luz un poco más temprano, hasta que coincida con el amanecer de verdad.</p>
+
+      <div class="ab-final">
+        <button class="btn btn-arco" id="mision">Misión aceptada</button>
+        <span class="ab-sello-final" id="selloFinal">Búho<br>vencido</span>
+      </div>
+
+      <details class="ab-det ab-fuentes">
+        <summary>Fuentes del plan</summary>
+        <ul>
+          <li>CDC Yellow Book 2026, «Jet Lag Disorder»: ajuste de 1 hora por día hacia el este.</li>
+          <li>Cochrane, «Melatonin for the prevention and treatment of jet lag»: dosis y horario.</li>
+          <li>AAFP, «Can Melatonin Prevent or Treat Jet Lag?»: riesgos del horario equivocado, epilepsia y warfarina.</li>
+          <li>Mayo Clinic, «Jet lag disorder»: luz de mañana hacia el este.</li>
+          <li>Wu Tsai Human Performance Alliance, «Beating Jet Lag»: protocolo de luz.</li>
+          <li>Hamad Bin Khalifa University: cafeína del mate. BBC Science Focus: teobromina. Chowhound: absorción del mate.</li>
+          <li>timeanddate: amanecer y atardecer en Casablanca, diciembre 2026.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<!-- PRÓLOGO (escondido por ahora) -->
+<section class="prologo resto oculto" id="prologo" data-leer>
   <div class="wrap">
     <div class="reveal">
       <span class="etq">Prólogo</span>
@@ -135,7 +422,7 @@
 </section>
 
 <!-- MAPA -->
-<section class="mapa-s resto" id="mapa">
+<section class="mapa-s resto oculto" id="mapa">
   <div class="lienzo">
   <svg class="terr" viewBox="0 0 1280 800" preserveAspectRatio="none" aria-hidden="true">
     <defs><filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#3A1F15" flood-opacity=".3"/></filter></defs>
@@ -160,13 +447,13 @@
   <ol class="pines-lista" id="pinesLista"></ol>
 </section>
 
-<div class="banda resto"></div>
+<div class="banda resto oculto"></div>
 
 <!-- CAPÍTULOS (se llenan desde el guion de abajo) -->
-<div id="capitulos" class="resto"></div>
+<div id="capitulos" class="resto oculto"></div>
 
 <!-- PERSONAJES -->
-<section class="personajes resto" id="personajes">
+<section class="personajes resto oculto" id="personajes">
   <div class="wrap">
     <span class="etq">Personajes</span>
     <div class="cast">
@@ -178,7 +465,7 @@
 </section>
 
 <!-- EPÍLOGO -->
-<section class="epilogo resto" id="epilogo" data-leer>
+<section class="epilogo resto oculto" id="epilogo" data-leer>
   <div class="wrap">
     <div class="reveal">
       <span class="etq">Epílogo</span>
@@ -216,7 +503,7 @@
 </div>
 
 <!-- BARRA DE RUTA -->
-<nav class="ruta fija resto" id="ruta" aria-label="Ruta del viaje">
+<nav class="ruta fija resto oculto" id="ruta" aria-label="Ruta del viaje">
   <span class="dia" id="dia">Día 01</span>
   <ol id="paradas"></ol>
   <a class="sig" id="sig">Siguiente <svg class="ico"><use href="assets/iconos.svg#u-flecha"/></svg></a>
@@ -410,7 +697,7 @@ function cerrarAbordar(){
   setTimeout(()=>{ab.hidden=true;abForm.classList.remove('ok');$('#pase').classList.remove('rompe')},450);
 }
 $('#pase').addEventListener('click',()=>{
-  if(!bloqueado()){document.getElementById('prologo').scrollIntoView({behavior:'smooth'});return}
+  if(!bloqueado()){document.getElementById('antibuho').scrollIntoView({behavior:'smooth'});return}
   $('#pase').classList.add('rompe');
   setTimeout(abrirAbordar,480);
 });
@@ -425,7 +712,7 @@ abForm.addEventListener('submit',async e=>{
     localStorage.setItem('mx-acceso-z','1');
     setTimeout(()=>{
       desbloquear(); cerrarAbordar(); clave.value='';
-      setTimeout(()=>scrollTo({top:document.getElementById('prologo').offsetTop,behavior:'smooth'}),700);
+      setTimeout(()=>scrollTo({top:document.getElementById('antibuho').offsetTop,behavior:'smooth'}),700);
       aviso('¡Bienvenida a bordo! Buen viaje');
     },1500);
   }else{
@@ -440,5 +727,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   if(bloqueado() && id && id!=='portada'){e.preventDefault();abrirAbordar()}
 }));
 </script>
+<script src="antibuho.js"></script>
 </body>
 </html>
