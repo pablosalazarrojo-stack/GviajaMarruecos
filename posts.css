@@ -165,3 +165,8 @@
   .vj-col{padding:0 20px 22px}.vj-col-tapa{margin:0 -20px 18px;height:100px}
   .vj-ejercicio{padding:40px 16px 10px}
 }
+
+/* ---------- Viajar: princesa del corazón ---------- */
+.vj-princesa{display:block;margin:46px auto 64px;width:min(420px,74vw)}
+.vj-princesa .ab-portal.foto{background:#EFE8DA}
+@media (max-width:760px){.vj-princesa{margin:36px auto 52px}}
