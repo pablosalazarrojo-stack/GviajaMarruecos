@@ -50,9 +50,21 @@ segunHash();
 
 /* ---------- Viajar: el mapa de afuera y adentro ---------- */
 const LUGARES = {
-  nuevo:      ['Casablanca · lo nuevo',        'assets/iconos.svg#i-minarete', 'Externamente nuestro sistema está recibiendo nuevas sensaciones, está alerta a lo nuevo, a lo diferente, a lo interesante.'],
-  diferente:  ['El Atlas · unir los puntos',    'assets/iconos.svg#i-montanas', 'Nos hacen recorrer experiencias y encontrar varias maneras de unir los puntos que quizás antes no habíamos encontrado.'],
-  interesante:['El Sahara · dejarse ir',        'assets/iconos.svg#i-duna',     'También de dejarnos ir, de fluir, de no pensar, de no juzgarnos.'],
+  casablanca: ["Casablanca · 19–20 dic", "assets/iconos.svg#i-minarete", "Externamente nuestro sistema está recibiendo nuevas sensaciones, está alerta a lo nuevo, a lo diferente, a lo interesante.", "Parada 1 de 15"],
+  rabat: ["Rabat · 20 dic", "assets/iconos.svg#i-arco", "", "Parada 2 de 15"],
+  chefchaouen: ["Chefchaouen · 20–21 dic", "#vj-puerta", "", "Parada 3 de 15"],
+  meknes: ["Meknes · 21 dic", "assets/iconos.svg#i-llave", "", "Parada 4 de 15"],
+  fez: ["Fez · 21–23 dic", "assets/iconos.svg#i-vasija", "Nos hacen recorrer experiencias y encontrar varias maneras de unir los puntos que quizás antes no habíamos encontrado.", "Parada 5 de 15"],
+  ifrane: ["Ifrane · 23 dic", "assets/iconos.svg#i-montanas", "", "Parada 6 de 15"],
+  azrou: ["Azrou · 23 dic", "assets/iconos.svg#i-montanas", "", "Parada 7 de 15"],
+  midelt: ["Midelt · 23 dic", "assets/iconos.svg#i-brujula", "", "Parada 8 de 15"],
+  erfoud: ["Erfoud · 23 y 25 dic", "assets/iconos.svg#i-palmera", "", "Parada 9 de 15"],
+  merzouga: ["Merzouga · 23–25 dic", "assets/iconos.svg#i-duna", "También de dejarnos ir, de fluir, de no pensar, de no juzgarnos.", "Parada 10 de 15"],
+  khamlia: ["Khamlia · 24 dic", "assets/iconos.svg#u-audio", "", "Parada 11 de 15"],
+  rissani: ["Rissani · 25 dic", "assets/iconos.svg#i-babucha", "", "Parada 12 de 15"],
+  ouarzazate: ["Ouarzazate · 26 dic", "assets/iconos.svg#i-estrella", "", "Parada 13 de 15"],
+  aitbenhaddou: ["Aït Ben Haddou · 26 dic", "assets/iconos.svg#i-arco", "", "Parada 14 de 15"],
+  marrakech: ["Marrakech · 26–29 dic", "assets/iconos.svg#i-tetera", "", "Parada 15 de 15"],
   puerta:     ['La puerta · viajar en conciencia','#vj-puerta',                    'Regresamos siempre siendo personas distintas si ese viaje se hace en conciencia, si se hace con la intención de crecer.'],
   pasado:     ['El mar del pasado',            '#vj-pasado',   'Afloran de vez en cuando algunos recuerdos, algunos sentimientos que nos conectan con otros espacios y tiempos en nuestras vidas.'],
   luces:      ['Luces y sombras',              '#vj-luces',    'Nos ayudan a identificar aquellas luces y aquellas sombras que forman parte de nosotros.'],
@@ -64,14 +76,15 @@ const LUGARES = {
 (()=>{
   const ley = document.getElementById('vjLeyenda'); if(!ley) return;
   const lugares = [...document.querySelectorAll('.vj-lugar')];
-  function ver(k){
-    const [t,ico,q] = LUGARES[k];
+  function ver(k, desde){
+    const [t,ico,q,meta] = LUGARES[k];
     lugares.forEach(l=>l.classList.toggle('on', l.dataset.l===k));
     ley.classList.remove('nuevo'); void ley.offsetWidth; ley.classList.add('nuevo');
-    ley.innerHTML = `<span class="vj-ley-ico"><svg><use href="${ico}"/></svg></span><div><b>${t}</b><p>«${q}»</p></div>`;
+    ley.innerHTML = `<span class="vj-ley-ico"><svg><use href="${ico}"/></svg></span><div>${meta?`<small class="vj-ley-meta">${meta}</small>`:''}<b>${t}</b>${q?`<p>«${q}»</p>`:''}</div>`;
+    if(desde && desde.closest('.vj-ruta')){ const r = ley.getBoundingClientRect(); if(r.top < 70 || r.bottom > innerHeight) ley.scrollIntoView({behavior:'smooth', block:'center'}); }
   }
   lugares.forEach(l=>{
-    l.addEventListener('click',()=>ver(l.dataset.l));
+    l.addEventListener('click',()=>ver(l.dataset.l, l));
     l.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ver(l.dataset.l); } });
   });
 })();
