@@ -27,10 +27,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Marruecos">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="estilo.css?v=1220c">
-<link rel="stylesheet" href="sitio.css?v=1220c">
-<link rel="stylesheet" href="antibuho.css?v=1220c">
-<link rel="stylesheet" href="posts.css?v=1220c">
+<link rel="stylesheet" href="estilo.css?v=1220d">
+<link rel="stylesheet" href="sitio.css?v=1220d">
+<link rel="stylesheet" href="antibuho.css?v=1220d">
+<link rel="stylesheet" href="posts.css?v=1220d">
 </head>
 <body class="grano bloqueado">
 
@@ -141,8 +141,9 @@
   <div class="vj-texto">
       <p><span class="vj-cap">L</span>os viajes siempre son experiencias que tienen muchas dimensiones. Hay una dimensión interna y externa, pues externamente nuestro sistema está poniéndose, está recibiendo nuevas sensaciones, está alerta a lo nuevo, a lo diferente, a lo interesante. Pero hacia adentro tenemos una serie de viajes que nos permiten recorrer también con Dios y también surcar nuevas avenidas en nuestro corazón.</p>
       <figure class="vj-mapa">
-        <figcaption class="vj-mapa-cab"><span class="etq">El mapa de este viaje</span><b>Afuera y adentro</b><em>Toca cada lugar del mapa</em></figcaption>
+        <figcaption class="vj-mapa-cab"><span class="etq">El mapa de este viaje</span><b>Afuera y adentro</b><em>Toca cada parada del mapa</em></figcaption>
         <div class="vj-mitades">
+          <div class="vj-globo" id="vjGlobo" role="dialog" aria-live="polite" hidden></div>
           <svg class="vj-medio" viewBox="0 0 600 760" role="img" aria-labelledby="vjAfT">
 <title id="vjAfT">Afuera: la ruta por Marruecos, de Casablanca a Marrakech</title>
 <g clip-path="url(#vjarco)">
@@ -240,6 +241,7 @@
       <div class="vj-col" data-col="fuera" style="--c:var(--c-sahara)">
         <div class="vj-col-tapa"><svg><use href="#vj-brujula"/></svg></div>
         <h4>¿Qué quieres experimentar y sentir?</h4>
+        <p class="vj-col-sub">¿Qué quieres de afuera para traer hacia ti, hacia tu interior?</p>
         <ol class="vj-items"></ol>
         <form class="vj-agrega"><input type="text" maxlength="140" placeholder="Quiero sentir…" aria-label="Lo que quieres experimentar y sentir"><button class="btn btn-arco" type="submit">Agregar</button></form>
         <div class="vj-ideas"><span>¿Te ayuda una idea?</span><button type="button">Perderme en la medina</button><button type="button">Sabores nuevos</button><button type="button">El mar del Atlántico</button><button type="button">La llamada a la oración</button></div>
@@ -890,7 +892,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   if(bloqueado() && id && id!=='portada'){e.preventDefault();abrirAbordar()}
 }));
 </script>
-<script src="antibuho.js?v=1220c"></script>
-<script src="posts.js?v=1220c"></script>
+<script src="antibuho.js?v=1220d"></script>
+<script src="posts.js?v=1220d"></script>
 </body>
 </html>

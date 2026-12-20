@@ -73,16 +73,58 @@ const LUGARES = {
   futuro:     ['El catalejo del futuro',       '#vj-futuro',   'También viajamos hacia el futuro: empezamos a imaginar, empezamos a proyectar, empezamos a visualizarnos.'],
   gracia:     ['El estado de gracia',          '#vj-alma',     'Esos viajes hacia afuera y hacia adentro generan un estado de gracia muy particular para conocernos mejor.']
 };
+const FRASES = {
+ "casablanca": "La mezquita Hassan II está construida sobre el mar, frente al Atlántico. Tu viaje empieza con los pies en el agua y la mirada hacia arriba.",
+ "rabat": "La Torre Hassan se quedó sin terminar hace más de ochocientos años y sigue en pie. No todo tiene que estar completo para tener sentido.",
+ "chefchaouen": "Aquí casi todo está pintado de azul. Camina sin prisa, que esta ciudad se disfruta mirando despacio.",
+ "meknes": "Bab Mansour es una de las puertas más bellas de Marruecos. ¿Qué puerta quieres abrir tú en este viaje?",
+ "fez": "La universidad más antigua del mundo que sigue abierta la fundó una mujer, Fátima al‑Fihri, en el año 859. En esta medina perderse también es una forma de encontrarse.",
+ "ifrane": "Le dicen la Suiza de Marruecos por sus techos inclinados y su nieve en pleno Atlas. A veces lo que no esperabas es justo lo que necesitabas ver.",
+ "azrou": "En sus bosques de cedros viven los monos de Berbería, y algunos cedros tienen siglos. Piensa dónde quieres echar raíz.",
+ "midelt": "Queda entre dos cordilleras, a medio camino de todo. Aquí se toma aire antes de entrar al desierto.",
+ "erfoud": "Sus piedras guardan fósiles de un mar de hace cientos de millones de años. Donde hoy hay desierto hubo océano, y tú también puedes cambiar.",
+ "merzouga": "Las dunas de Erg Chebbi llegan a 150 metros de alto. Sube a ver el amanecer y quédate un rato callada.",
+ "khamlia": "La música gnawa la trajeron personas que llegaron aquí sin elegirlo. Escúchala con calma, porque es dolor que se volvió ritmo y sanación.",
+ "rissani": "Aquí estuvo Sijilmasa, por donde pasaban las caravanas que cruzaban el Sahara con sal y oro. Los grandes caminos empiezan en un oasis.",
+ "ouarzazate": "Le dicen el Hollywood de África porque aquí se han filmado decenas de películas. En esta historia la protagonista eres tú.",
+ "aitbenhaddou": "Este pueblo de barro lleva siglos en pie y es Patrimonio de la Humanidad. Lo que se construye con paciencia dura, aunque sea de tierra.",
+ "marrakech": "El viaje cierra con la plaza Jemaa el‑Fna de noche y el azul del Jardín Majorelle. Llévate el ruido y también el silencio."
+};
 (()=>{
   const ley = document.getElementById('vjLeyenda'); if(!ley) return;
   const lugares = [...document.querySelectorAll('.vj-lugar')];
   function ver(k, desde){
     const [t,ico,q,meta] = LUGARES[k];
     lugares.forEach(l=>l.classList.toggle('on', l.dataset.l===k));
+    if(FRASES[k]){ abrirGlobo(k, desde); return; }
+    cerrarGlobo();
     ley.classList.remove('nuevo'); void ley.offsetWidth; ley.classList.add('nuevo');
     ley.innerHTML = `<span class="vj-ley-ico"><svg><use href="${ico}"/></svg></span><div>${meta?`<small class="vj-ley-meta">${meta}</small>`:''}<b>${t}</b>${q?`<p>«${q}»</p>`:''}</div>`;
     if(desde && desde.closest('.vj-ruta')){ const r = ley.getBoundingClientRect(); if(r.top < 70 || r.bottom > innerHeight) ley.scrollIntoView({behavior:'smooth', block:'center'}); }
   }
+  const globo = document.getElementById('vjGlobo'), caja = document.querySelector('.vj-mitades');
+  function cerrarGlobo(){ if(!globo.hidden){ globo.hidden = true; } }
+  function abrirGlobo(k, desde){
+    const [t,ico,,meta] = LUGARES[k], [nom,fe] = t.split(' · ');
+    const pin = document.querySelector('.vj-parada[data-l="'+k+'"] .pin');
+    globo.innerHTML = `<button type="button" class="vj-globo-x" aria-label="Cerrar">×</button>
+      <div class="vj-globo-cab"><span class="vj-globo-ico"><svg><use href="${ico}"/></svg></span>
+      <div><small>${meta} · ${fe}</small><b>${nom}</b></div></div><p>${FRASES[k]}</p>`;
+    globo.hidden = false;
+    const c = caja.getBoundingClientRect(), p = pin.getBoundingClientRect();
+    const px = p.left + p.width/2 - c.left, w = globo.offsetWidth, h = globo.offsetHeight;
+    const left = Math.max(8, Math.min(c.width - w - 8, px - w/2));
+    const arriba = (p.top - c.top) > h + 24;
+    globo.classList.toggle('abajo', !arriba);
+    globo.style.left = left + 'px';
+    globo.style.top = (arriba ? p.top - c.top - h - 14 : p.bottom - c.top + 14) + 'px';
+    globo.style.setProperty('--flecha', (px - left) + 'px');
+    globo.querySelector('.vj-globo-x').addEventListener('click', cerrarGlobo);
+    if(desde && desde.closest('.vj-ruta')) globo.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  document.addEventListener('click', e=>{ if(!globo.hidden && !e.target.closest('#vjGlobo,.vj-lugar')) cerrarGlobo(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') cerrarGlobo(); });
+  addEventListener('resize', cerrarGlobo);
   lugares.forEach(l=>{
     l.addEventListener('click',()=>ver(l.dataset.l, l));
     l.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ver(l.dataset.l); } });
@@ -101,7 +143,7 @@ const LUGARES = {
       if(items.length) llenas++;
       c.querySelector('.vj-items').innerHTML = items.length
         ? items.map((t,i)=>`<li><span>${esc(t)}</span><button type="button" data-i="${i}" aria-label="Borrar «${esc(t)}»">×</button></li>`).join('')
-        : `<li class="vacio">Todavía nada. Empieza con una sola palabra.</li>`;
+        : `<li class="vacio">Empieza con una sola frase y suma las que quieras. Son solamente para ti.</li>`;
     });
     document.getElementById('vjSello').classList.toggle('ver', llenas===2);
   }
