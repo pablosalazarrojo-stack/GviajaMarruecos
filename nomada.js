@@ -18,13 +18,15 @@
   function pintarSellos(){
     const s = leer('sellos',[]);
     $$('.nm-pasaporte li').forEach(l=>l.classList.toggle('ya', s.includes(l.dataset.s)));
+    /* el nómada guía comparte su aprendizaje cuando la parada ya se jugó */
+    $$('.nm-guia').forEach(g=>{ const ya = s.includes(g.dataset.g); g.classList.toggle('habla', ya); g.querySelector('.espera').hidden = ya; g.querySelector('.dice').hidden = !ya; });
     const f = TOTAL - s.length;
     $('#nmPasP').textContent = f===0 ? 'Pasaporte completo. Buen camino.' : s.length===0 ? 'Cada parada de esta página te pone un sello.' : f===1 ? 'Te falta un sello.' : `Te faltan ${f} sellos.`;
   }
   function sello(k){
     const s = leer('sellos',[]); if(s.includes(k)) return;
     s.push(k); guardar('sellos',s); pintarSellos();
-    avisar(s.length===TOTAL ? 'Quinto sello. Pasaporte completo' : `Sello ${s.length} de ${TOTAL} en tu pasaporte`);
+    avisar(s.length===TOTAL ? 'Quinto sello. Pasaporte completo' : `Sello ${s.length} de ${TOTAL}. El guía te comparte algo`);
     if(s.length===TOTAL && !quieto) papelitos();
   }
   function papelitos(){
@@ -155,7 +157,7 @@
   /* ---------- 4 · el tablero: se mueve una y se mueven todas ---------- */
   {
     const svg = $('#nmTab'), hilos = $('#nmHilos'), der = $('#nmTabDer');
-    const p = $$('.nm-pieza').map((el,i)=>{ const a = -Math.PI/2 + i*Math.PI/3; return {el, d:el.dataset.d, n:el.querySelector('text').textContent, hx:320+176*Math.cos(a), hy:272+176*Math.sin(a), x:0, y:0, vx:0, vy:0}; });
+    const p = $$('.nm-pieza').map((el,i)=>{ const a = -Math.PI/2 + i*Math.PI/3; return {el, d:el.dataset.d, n:el.querySelector('text').textContent, hx:320+168*Math.cos(a), hy:270+168*Math.sin(a), x:0, y:0, vx:0, vy:0}; });
     const pares = []; p.forEach((a,i)=>p.forEach((b,j)=>{ if(j>i) pares.push([a,b,(j-i===1||j-i===5)?2.4:1]); }));
     const lin = pares.map(([,,w])=>{ const q = document.createElementNS('http://www.w3.org/2000/svg','path'); q.setAttribute('stroke-width',w); q.setAttribute('opacity',w>2?.95:.45); hilos.append(q); return q; });
     let agarre = null, vivo = 0, sel = null, movio = false;
