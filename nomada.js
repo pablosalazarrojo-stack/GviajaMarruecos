@@ -19,7 +19,7 @@
     const s = leer('sellos',[]);
     $$('.nm-pasaporte li').forEach(l=>l.classList.toggle('ya', s.includes(l.dataset.s)));
     /* el nómada guía comparte su aprendizaje cuando la parada ya se jugó */
-    $$('.nm-guia').forEach(g=>{ const ya = s.includes(g.dataset.g); g.classList.toggle('habla', ya); g.querySelector('.espera').hidden = ya; g.querySelector('.dice').hidden = !ya; });
+    $$('#nomada .nm-guia').forEach(g=>{ const ya = s.includes(g.dataset.g); g.classList.toggle('habla', ya); g.querySelector('.espera').hidden = ya; g.querySelector('.dice').hidden = !ya; });
     const f = TOTAL - s.length;
     $('#nmPasP').textContent = f===0 ? 'Pasaporte completo. Buen camino.' : s.length===0 ? 'Cada parada de esta página te pone un sello.' : f===1 ? 'Te falta un sello.' : `Te faltan ${f} sellos.`;
   }
@@ -236,7 +236,7 @@
   let seguro = 0;
   $('#nmBorrar').addEventListener('click',e=>{
     if(Date.now()-seguro>5000){ seguro = Date.now(); e.target.textContent = 'Toca otra vez para borrar todo'; setTimeout(()=>{ e.target.textContent = 'Borrar mis respuestas de esta página'; },5000); return; }
-    Object.keys(localStorage).filter(k=>k.startsWith('nm-')).forEach(k=>localStorage.removeItem(k)); scrollTo(0,0); location.reload();
+    Object.keys(localStorage).filter(k=>/^(nm|am)-/.test(k)).forEach(k=>localStorage.removeItem(k)); scrollTo(0,0); location.reload();
   });
   pintarSellos();
 })();
