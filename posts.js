@@ -1,6 +1,7 @@
 /* Publicaciones: una página a la vez. La más nueva va PRIMERO en esta lista:
    es la que Georgina ve al entrar y la que aparece hasta arriba en el menú. */
 const POSTS = [
+  {id:'nomada',   fecha:'23 dic', titulo:'Vida nómada',         ar:'حياة الترحال',    desc:'Lo que aprendí en el camino',  ico:'#nmi-rueda',                   c:'var(--granate)'},
   {id:'viajar',   fecha:'19 dic', titulo:'Viajar',             ar:'السفر',          desc:'Hacia afuera y hacia adentro', ico:'assets/iconos.svg#khatam', c:'var(--c-chaouen)'},
   {id:'antibuho', fecha:'17 dic', titulo:'Operación Anti‑búho', ar:'عملية ضد البومة', desc:'Tu plan contra el jet lag',    ico:'#ab-luna',                    c:'var(--c-essaouira)'}
 ];
@@ -20,7 +21,7 @@ function verPost(id, ir){
 
 function pintarOtras(id){
   const otras = POSTS.filter(p=>p.id!==id);
-  document.getElementById('postOtras').innerHTML = otras.length ? `<div class="wrap"><span class="etq">Más publicaciones</span><div class="po-lista">${
+  document.getElementById('postOtras').innerHTML = otras.length ? `<div class="wrap"><span class="etq">${id===POSTS[0].id?'Publicaciones anteriores':'Más publicaciones'}</span><div class="po-lista">${
     otras.map(p=>`<a class="po" href="#${p.id}" data-ver="${p.id}"><span class="p" style="background:${p.c}"><svg><use href="${p.ico}"/></svg></span><span><small>${p.fecha}</small><b>${p.titulo}</b><em>${p.desc}</em></span><span class="po-ar" dir="rtl" lang="ar">${p.ar}</span></a>`).join('')
   }</div></div>` : '';
 }

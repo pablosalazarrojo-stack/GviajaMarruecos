@@ -23,6 +23,10 @@
     }
   }
 
+  /* las escenas solo se mueven cuando están a la vista */
+  const ojo = new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('ver', e.isIntersecting)));
+  $$('#amor .nm-vivo').forEach(v=>ojo.observe(v));
+
   /* ---------- multiplica la energía ---------- */
   {
     const T = {mirada:'Una mirada, y algo se enciende.', sonrisa:'Una sonrisa, y el otro crece.', palabra:'Una palabra, y la energía se multiplica.', apapacho:'Un apapacho, y el otro lo siente en el corazón.'};

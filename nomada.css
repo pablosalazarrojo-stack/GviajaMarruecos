@@ -226,3 +226,5 @@
 }
 @media (prefers-reduced-motion:reduce){.nomada *,.nm-huella img{animation:none!important;transition:none!important}}
 @media (max-width:760px){.nomada .vj-grande{font-size:clamp(18px,6vw,44px);letter-spacing:.01em}}
+
+body[data-actual]:not([data-actual=nomada]) .nm-huella{display:none}

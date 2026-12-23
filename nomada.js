@@ -236,7 +236,7 @@
   let seguro = 0;
   $('#nmBorrar').addEventListener('click',e=>{
     if(Date.now()-seguro>5000){ seguro = Date.now(); e.target.textContent = 'Toca otra vez para borrar todo'; setTimeout(()=>{ e.target.textContent = 'Borrar mis respuestas de esta página'; },5000); return; }
-    Object.keys(localStorage).filter(k=>/^(nm|am)-/.test(k)).forEach(k=>localStorage.removeItem(k)); scrollTo(0,0); location.reload();
+    Object.keys(localStorage).filter(k=>k.startsWith('nm-')).forEach(k=>localStorage.removeItem(k)); scrollTo(0,0); location.reload();
   });
   pintarSellos();
 })();
